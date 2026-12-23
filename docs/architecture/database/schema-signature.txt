@@ -1,0 +1,719 @@
+col allergen.code text NOT NULL
+col allergen.label text NOT NULL
+col allergen.note text
+col broader_label.dish_id bigint NOT NULL
+col broader_label.id bigint NOT NULL IDENTITY a
+col broader_label.name text NOT NULL
+col broader_label.name_key text GENERATED content.search_key(name)
+col broader_label.note text
+col broader_label_member.label_id bigint NOT NULL
+col broader_label_member.variant_id bigint NOT NULL
+col change_log.action text NOT NULL
+col change_log.changed_at timestamp with time zone NOT NULL DEFAULT now()
+col change_log.changed_by text NOT NULL DEFAULT CURRENT_USER
+col change_log.editor_id bigint
+col change_log.id bigint NOT NULL IDENTITY a
+col change_log.new_row jsonb
+col change_log.old_row jsonb
+col change_log.reason text
+col change_log.row_id bigint
+col change_log.table_name text NOT NULL
+col claim.assessed_at timestamp with time zone
+col claim.assessed_by bigint
+col claim.claim_key text NOT NULL
+col claim.community_id bigint
+col claim.confidence text
+col claim.created_at timestamp with time zone NOT NULL DEFAULT now()
+col claim.dish_id bigint
+col claim.evidence_status text NOT NULL DEFAULT 'unassessed'::text
+col claim.historical_status text NOT NULL DEFAULT 'not_applicable'::text
+col claim.id bigint NOT NULL IDENTITY a
+col claim.ingredient_id bigint
+col claim.kind text NOT NULL
+col claim.place_id bigint
+col claim.public_review_note text
+col claim.public_reviewed_at timestamp with time zone
+col claim.public_reviewed_by bigint
+col claim.public_state text NOT NULL DEFAULT 'not_public'::text
+col claim.rationale text
+col claim.statement text NOT NULL
+col claim.variant_id bigint
+col claim_evidence.claim_id bigint NOT NULL
+col claim_evidence.group_id bigint
+col claim_evidence.id bigint NOT NULL IDENTITY a
+col claim_evidence.locator text
+col claim_evidence.paraphrase text
+col claim_evidence.source_id bigint NOT NULL
+col claim_evidence.stance text NOT NULL
+col claim_evidence_exception.approved_at timestamp with time zone NOT NULL DEFAULT now()
+col claim_evidence_exception.approved_by bigint NOT NULL
+col claim_evidence_exception.claim_id bigint NOT NULL
+col claim_evidence_exception.justification text NOT NULL
+col claim_evidence_exception.rule_code text NOT NULL
+col claim_evidence_group.claim_id bigint NOT NULL
+col claim_evidence_group.id bigint NOT NULL IDENTITY a
+col claim_evidence_group.label text NOT NULL
+col claim_evidence_group.rationale text NOT NULL
+col classification_term.code text NOT NULL
+col classification_term.label text NOT NULL
+col classification_term.scheme text NOT NULL
+col community.description text
+col community.id bigint NOT NULL IDENTITY a
+col community.name text NOT NULL
+col community.slug text NOT NULL
+col cuisine.id bigint NOT NULL IDENTITY a
+col cuisine.name text NOT NULL
+col cuisine.slug text NOT NULL
+col culinary_association.claim_id bigint NOT NULL
+col culinary_association.community_id bigint
+col culinary_association.cuisine_id bigint
+col culinary_association.dish_id bigint
+col culinary_association.id bigint NOT NULL IDENTITY a
+col culinary_association.place_id bigint
+col culinary_association.role text NOT NULL
+col culinary_association.variant_id bigint
+col culinary_name.ambiguity_note text
+col culinary_name.dish_id bigint
+col culinary_name.family_id bigint
+col culinary_name.id bigint NOT NULL IDENTITY a
+col culinary_name.is_ambiguous boolean NOT NULL DEFAULT false
+col culinary_name.kind text NOT NULL
+col culinary_name.language text NOT NULL
+col culinary_name.name text NOT NULL
+col culinary_name.name_key text GENERATED content.search_key(name)
+col culinary_name.script text NOT NULL
+col culinary_name.variant_id bigint
+col culinary_relationship.claim_id bigint NOT NULL
+col culinary_relationship.from_dish_id bigint
+col culinary_relationship.from_variant_id bigint
+col culinary_relationship.id bigint NOT NULL IDENTITY a
+col culinary_relationship.note text
+col culinary_relationship.rel_type text NOT NULL
+col culinary_relationship.to_dish_id bigint
+col culinary_relationship.to_variant_id bigint
+col cultural_review.consent_recorded_at timestamp with time zone NOT NULL
+col cultural_review.consent_to_credit boolean NOT NULL
+col cultural_review.id bigint NOT NULL IDENTITY a
+col cultural_review.notes text
+col cultural_review.outcome text NOT NULL
+col cultural_review.relationship_to_cuisine text NOT NULL
+col cultural_review.review_level text NOT NULL
+col cultural_review.reviewed_on date NOT NULL
+col cultural_review.reviewer_name text NOT NULL
+col cultural_review.variant_id bigint
+col cultural_review.version_id bigint
+col dish.created_at timestamp with time zone NOT NULL DEFAULT now()
+col dish.id bigint NOT NULL IDENTITY a
+col dish.identity_status text NOT NULL DEFAULT 'provisional'::text
+col dish.name text NOT NULL
+col dish.name_key text GENERATED content.search_key(name)
+col dish.publication_state text NOT NULL DEFAULT 'draft'::text
+col dish.published_at timestamp with time zone
+col dish.slug text NOT NULL
+col dish.summary text
+col dish.updated_at timestamp with time zone NOT NULL DEFAULT now()
+col dish_classification.code text NOT NULL
+col dish_classification.dish_id bigint NOT NULL
+col dish_classification.scheme text NOT NULL
+col dish_family.created_at timestamp with time zone NOT NULL DEFAULT now()
+col dish_family.description text
+col dish_family.id bigint NOT NULL IDENTITY a
+col dish_family.is_neutral_grouping boolean NOT NULL DEFAULT false
+col dish_family.name text NOT NULL
+col dish_family.publication_state text NOT NULL DEFAULT 'draft'::text
+col dish_family.slug text NOT NULL
+col dish_family.updated_at timestamp with time zone NOT NULL DEFAULT now()
+col dish_family_member.dish_id bigint NOT NULL
+col dish_family_member.family_id bigint NOT NULL
+col editor.created_at timestamp with time zone NOT NULL DEFAULT now()
+col editor.display_name text NOT NULL
+col editor.id bigint NOT NULL IDENTITY a
+col equipment.id bigint NOT NULL IDENTITY a
+col equipment.label text NOT NULL
+col equipment.slug text NOT NULL
+col ingredient.allergen_profile text NOT NULL DEFAULT 'incomplete'::text
+col ingredient.animal_origin text NOT NULL DEFAULT 'unknown'::text
+col ingredient.canonical_name text NOT NULL
+col ingredient.composition_declared boolean NOT NULL DEFAULT false
+col ingredient.description text
+col ingredient.id bigint NOT NULL IDENTITY a
+col ingredient.kind text NOT NULL DEFAULT 'single'::text
+col ingredient.slug text NOT NULL
+col ingredient_alias.alias text NOT NULL
+col ingredient_alias.alias_key text GENERATED content.search_key(alias)
+col ingredient_alias.ambiguity_note text
+col ingredient_alias.form_id bigint
+col ingredient_alias.id bigint NOT NULL IDENTITY a
+col ingredient_alias.ingredient_id bigint NOT NULL
+col ingredient_alias.is_ambiguous boolean NOT NULL DEFAULT false
+col ingredient_alias.language text NOT NULL
+col ingredient_alias.region text
+col ingredient_alias.script text NOT NULL
+col ingredient_allergen.allergen_code text NOT NULL
+col ingredient_allergen.basis text NOT NULL
+col ingredient_allergen.form_id bigint
+col ingredient_allergen.id bigint NOT NULL IDENTITY a
+col ingredient_allergen.ingredient_id bigint NOT NULL
+col ingredient_allergen.status text NOT NULL
+col ingredient_component.component_id bigint NOT NULL
+col ingredient_component.composite_id bigint NOT NULL
+col ingredient_form.id bigint NOT NULL IDENTITY a
+col ingredient_form.ingredient_id bigint NOT NULL
+col ingredient_form.label text NOT NULL
+col ingredient_form.slug text NOT NULL
+col ingredient_group.id bigint NOT NULL IDENTITY a
+col ingredient_group.name text NOT NULL
+col ingredient_group.position smallint NOT NULL
+col ingredient_group.version_id bigint NOT NULL
+col ingredient_relation.ingredient_a bigint NOT NULL
+col ingredient_relation.ingredient_b bigint NOT NULL
+col ingredient_relation.note text NOT NULL
+col ingredient_relation.relation text NOT NULL
+col ingredient_unit_conversion.basis text NOT NULL
+col ingredient_unit_conversion.form_id bigint
+col ingredient_unit_conversion.grams_per_unit numeric(12,4) NOT NULL
+col ingredient_unit_conversion.id bigint NOT NULL IDENTITY a
+col ingredient_unit_conversion.ingredient_id bigint NOT NULL
+col ingredient_unit_conversion.is_estimate boolean NOT NULL DEFAULT true
+col ingredient_unit_conversion.source_id bigint
+col ingredient_unit_conversion.unit_code text NOT NULL
+col licence.allows_commercial boolean NOT NULL
+col licence.allows_derivatives boolean NOT NULL
+col licence.code text NOT NULL
+col licence.label text NOT NULL
+col licence.requires_attribution boolean NOT NULL
+col licence.share_alike boolean NOT NULL DEFAULT false
+col licence.url text
+col media_asset.ai_disclosure text
+col media_asset.attribution_text text NOT NULL
+col media_asset.captured_on date
+col media_asset.creator text NOT NULL
+col media_asset.depicts text NOT NULL
+col media_asset.edit_note text
+col media_asset.flags text[] NOT NULL DEFAULT '{}'::text[]
+col media_asset.id bigint NOT NULL IDENTITY a
+col media_asset.is_ai_generated boolean NOT NULL DEFAULT false
+col media_asset.is_edited boolean NOT NULL DEFAULT false
+col media_asset.licence_code text NOT NULL
+col media_asset.public_reviewed_at timestamp with time zone
+col media_asset.public_reviewed_by bigint
+col media_asset.public_state text NOT NULL DEFAULT 'not_public'::text
+col media_asset.recipe_version_id bigint
+col media_asset.retrieved_on date
+col media_asset.rights_check text NOT NULL DEFAULT 'pending'::text
+col media_asset.source_url text
+col media_asset.storage_key text
+col media_link.caption text NOT NULL
+col media_link.dish_id bigint
+col media_link.media_id bigint NOT NULL
+col media_link.position smallint NOT NULL DEFAULT 1
+col media_link.recipe_id bigint
+col media_link.role text NOT NULL
+col media_link.variant_id bigint
+col place.coordinates_verified boolean NOT NULL DEFAULT false
+col place.id bigint NOT NULL IDENTITY a
+col place.is_historical boolean NOT NULL DEFAULT false
+col place.kind text NOT NULL
+col place.lat numeric(8,5)
+col place.lng numeric(8,5)
+col place.name text NOT NULL
+col place.note text
+col place.slug text NOT NULL
+col place.valid_from_year smallint
+col place.valid_to_year smallint
+col place.wikidata_qid text
+col place_link.from_place_id bigint NOT NULL
+col place_link.id bigint NOT NULL IDENTITY a
+col place_link.link_type text NOT NULL
+col place_link.note text
+col place_link.to_place_id bigint NOT NULL
+col place_link.valid_from_year smallint
+col place_link.valid_to_year smallint
+col preparation_state.id bigint NOT NULL IDENTITY a
+col preparation_state.label text NOT NULL
+col preparation_state.slug text NOT NULL
+col publication_event.action text NOT NULL
+col publication_event.entity text NOT NULL
+col publication_event.entity_id bigint NOT NULL
+col publication_event.id bigint NOT NULL IDENTITY a
+col publication_event.performed_at timestamp with time zone NOT NULL DEFAULT now()
+col publication_event.performed_by bigint NOT NULL
+col publication_event.previous_version_id bigint
+col publication_event.reason text NOT NULL
+col publication_event.version_id bigint
+col recipe.created_at timestamp with time zone NOT NULL DEFAULT now()
+col recipe.dish_id bigint NOT NULL
+col recipe.id bigint NOT NULL IDENTITY a
+col recipe.slug text NOT NULL
+col recipe.variant_id bigint
+col recipe_ingredient.alternative_set smallint
+col recipe_ingredient.form_id bigint
+col recipe_ingredient.group_id bigint NOT NULL
+col recipe_ingredient.id bigint NOT NULL IDENTITY a
+col recipe_ingredient.ingredient_id bigint NOT NULL
+col recipe_ingredient.is_optional boolean NOT NULL DEFAULT false
+col recipe_ingredient.line_role text NOT NULL DEFAULT 'eaten'::text
+col recipe_ingredient.note text
+col recipe_ingredient.position smallint NOT NULL
+col recipe_ingredient.prep_detail text
+col recipe_ingredient.prep_state_id bigint
+col recipe_ingredient.qualitative_amount text
+col recipe_ingredient.quantity_max numeric(12,4)
+col recipe_ingredient.quantity_min numeric(12,4)
+col recipe_ingredient.unit_code text
+col recipe_ingredient.version_id bigint NOT NULL
+col recipe_publication.published_at timestamp with time zone NOT NULL DEFAULT now()
+col recipe_publication.published_by bigint NOT NULL
+col recipe_publication.recipe_id bigint NOT NULL
+col recipe_publication.version_id bigint NOT NULL
+col recipe_step.id bigint NOT NULL IDENTITY a
+col recipe_step.instruction text NOT NULL
+col recipe_step.position smallint NOT NULL
+col recipe_step.target_temp_c numeric(5,1)
+col recipe_step.timer_label text
+col recipe_step.timer_seconds integer
+col recipe_step.version_id bigint NOT NULL
+col recipe_step_technique.step_id bigint NOT NULL
+col recipe_step_technique.technique_id bigint NOT NULL
+col recipe_version.active_min smallint
+col recipe_version.based_on_version_id bigint
+col recipe_version.change_summary text
+col recipe_version.cooking_min smallint
+col recipe_version.created_at timestamp with time zone NOT NULL DEFAULT now()
+col recipe_version.difficulty text
+col recipe_version.food_safety_note text
+col recipe_version.id bigint NOT NULL IDENTITY a
+col recipe_version.intro text
+col recipe_version.locked_at timestamp with time zone
+col recipe_version.locked_by bigint
+col recipe_version.marinating_min integer
+col recipe_version.recipe_id bigint NOT NULL
+col recipe_version.resting_min smallint
+col recipe_version.scale_max numeric(4,2)
+col recipe_version.scale_min numeric(4,2)
+col recipe_version.scale_note text
+col recipe_version.steps_overlap_note text
+col recipe_version.title text NOT NULL
+col recipe_version.total_min integer
+col recipe_version.version_no integer NOT NULL
+col recipe_version.yield_servings smallint
+col recipe_version_claim.claim_id bigint NOT NULL
+col recipe_version_claim.reliance text NOT NULL
+col recipe_version_claim.version_id bigint NOT NULL
+col recipe_version_equipment.equipment_id bigint NOT NULL
+col recipe_version_equipment.note text
+col recipe_version_equipment.version_id bigint NOT NULL
+col source.archive_ref text
+col source.author text
+col source.consent_recorded_at timestamp with time zone
+col source.created_at timestamp with time zone NOT NULL DEFAULT now()
+col source.credibility text NOT NULL
+col source.doi text
+col source.id bigint NOT NULL IDENTITY a
+col source.interview_ref text
+col source.isbn text
+col source.licence_code text NOT NULL
+col source.note text
+col source.permitted_use text NOT NULL DEFAULT 'cite_only'::text
+col source.provenance text NOT NULL DEFAULT 'consulted_online'::text
+col source.published_on date
+col source.published_precision text NOT NULL DEFAULT 'unknown'::text
+col source.publisher text
+col source.read_status text NOT NULL DEFAULT 'not_read'::text
+col source.replaced_by bigint
+col source.restricted_reason text
+col source.retrieved_on date
+col source.source_key text NOT NULL
+col source.source_type text NOT NULL
+col source.title text NOT NULL
+col source.url text
+col technique.description text
+col technique.id bigint NOT NULL IDENTITY a
+col technique.label text NOT NULL
+col technique.slug text NOT NULL
+col unit.base_is_estimate boolean NOT NULL DEFAULT false
+col unit.code text NOT NULL
+col unit.dimension text NOT NULL
+col unit.label text NOT NULL
+col unit.to_base numeric(14,6)
+col variant.created_at timestamp with time zone NOT NULL DEFAULT now()
+col variant.dish_id bigint NOT NULL
+col variant.id bigint NOT NULL IDENTITY a
+col variant.identity_status text NOT NULL DEFAULT 'provisional'::text
+col variant.name text NOT NULL
+col variant.name_key text GENERATED content.search_key(name)
+col variant.publication_state text NOT NULL DEFAULT 'draft'::text
+col variant.published_at timestamp with time zone
+col variant.slug text NOT NULL
+col variant.summary text
+col variant.updated_at timestamp with time zone NOT NULL DEFAULT now()
+col variant_characteristic.aspect text NOT NULL
+col variant_characteristic.claim_id bigint NOT NULL
+col variant_characteristic.id bigint NOT NULL IDENTITY a
+col variant_characteristic.ingredient_id bigint
+col variant_characteristic.public_reviewed_at timestamp with time zone
+col variant_characteristic.public_reviewed_by bigint
+col variant_characteristic.public_state text NOT NULL DEFAULT 'not_public'::text
+col variant_characteristic.typicality text NOT NULL
+col variant_characteristic.value_text text NOT NULL
+col variant_characteristic.variant_id bigint NOT NULL
+col variant_criterion.assessed_at timestamp with time zone NOT NULL DEFAULT now()
+col variant_criterion.assessed_by bigint
+col variant_criterion.criterion smallint NOT NULL
+col variant_criterion.rationale text NOT NULL
+col variant_criterion.result text NOT NULL
+col variant_criterion.variant_id bigint NOT NULL
+col verification_event.checklist jsonb
+col verification_event.id bigint NOT NULL IDENTITY a
+col verification_event.is_self_review boolean NOT NULL DEFAULT false
+col verification_event.kitchen_log jsonb
+col verification_event.note text NOT NULL
+col verification_event.outcome text NOT NULL
+col verification_event.performed_at timestamp with time zone NOT NULL DEFAULT now()
+col verification_event.performed_by bigint NOT NULL
+col verification_event.step text NOT NULL
+col verification_event.version_id bigint NOT NULL
+con allergen c CHECK ((code ~ '^[a-z_]+$'::text))
+con allergen p PRIMARY KEY (code)
+con broader_label f FOREIGN KEY (dish_id) REFERENCES content.dish(id) ON DELETE RESTRICT
+con broader_label p PRIMARY KEY (id)
+con broader_label u UNIQUE (dish_id, name_key)
+con broader_label_member f FOREIGN KEY (label_id) REFERENCES content.broader_label(id) ON DELETE CASCADE
+con broader_label_member f FOREIGN KEY (variant_id) REFERENCES content.variant(id) ON DELETE RESTRICT
+con broader_label_member p PRIMARY KEY (label_id, variant_id)
+con change_log c CHECK ((action = ANY (ARRAY['INSERT'::text, 'UPDATE'::text, 'DELETE'::text, 'CORRECTION'::text])))
+con change_log p PRIMARY KEY (id)
+con claim c CHECK (((evidence_status = 'unassessed'::text) OR ((rationale IS NOT NULL) AND (assessed_by IS NOT NULL) AND (assessed_at IS NOT NULL))))
+con claim c CHECK (((public_state = 'not_public'::text) OR ((public_reviewed_by IS NOT NULL) AND (public_reviewed_at IS NOT NULL))))
+con claim c CHECK ((claim_key ~ '^C[0-9]{2,6}$'::text))
+con claim c CHECK ((confidence = ANY (ARRAY['high'::text, 'medium'::text, 'low'::text])))
+con claim c CHECK ((evidence_status = ANY (ARRAY['unassessed'::text, 'verified'::text, 'single_source'::text, 'disputed'::text, 'unsupported'::text])))
+con claim c CHECK ((historical_status = ANY (ARRAY['not_applicable'::text, 'established'::text, 'widely_held'::text, 'contested'::text, 'unsupported'::text])))
+con claim c CHECK ((kind = ANY (ARRAY['historical'::text, 'characteristic'::text, 'naming'::text, 'origin'::text, 'relationship'::text, 'other'::text])))
+con claim c CHECK ((num_nonnulls(dish_id, variant_id, ingredient_id, place_id, community_id) >= 1))
+con claim c CHECK ((public_state = ANY (ARRAY['not_public'::text, 'approved'::text])))
+con claim f FOREIGN KEY (assessed_by) REFERENCES content.editor(id)
+con claim f FOREIGN KEY (community_id) REFERENCES content.community(id) ON DELETE RESTRICT
+con claim f FOREIGN KEY (dish_id) REFERENCES content.dish(id) ON DELETE RESTRICT
+con claim f FOREIGN KEY (ingredient_id) REFERENCES content.ingredient(id) ON DELETE RESTRICT
+con claim f FOREIGN KEY (place_id) REFERENCES content.place(id) ON DELETE RESTRICT
+con claim f FOREIGN KEY (public_reviewed_by) REFERENCES content.editor(id)
+con claim f FOREIGN KEY (variant_id) REFERENCES content.variant(id) ON DELETE RESTRICT
+con claim p PRIMARY KEY (id)
+con claim u UNIQUE (claim_key)
+con claim_evidence c CHECK ((stance = ANY (ARRAY['supports'::text, 'contradicts'::text, 'qualifies'::text, 'repeats_legend'::text])))
+con claim_evidence f FOREIGN KEY (claim_id) REFERENCES content.claim(id) ON DELETE CASCADE
+con claim_evidence f FOREIGN KEY (group_id, claim_id) REFERENCES content.claim_evidence_group(id, claim_id) ON DELETE SET NULL (group_id)
+con claim_evidence f FOREIGN KEY (source_id) REFERENCES content.source(id) ON DELETE RESTRICT
+con claim_evidence p PRIMARY KEY (id)
+con claim_evidence u UNIQUE (claim_id, source_id)
+con claim_evidence_exception c CHECK ((length(btrim(justification)) >= 20))
+con claim_evidence_exception c CHECK ((rule_code = ANY (ARRAY['independent_source_count'::text, 'source_credibility'::text])))
+con claim_evidence_exception f FOREIGN KEY (approved_by) REFERENCES content.editor(id)
+con claim_evidence_exception f FOREIGN KEY (claim_id) REFERENCES content.claim(id) ON DELETE CASCADE
+con claim_evidence_exception p PRIMARY KEY (claim_id, rule_code)
+con claim_evidence_group f FOREIGN KEY (claim_id) REFERENCES content.claim(id) ON DELETE CASCADE
+con claim_evidence_group p PRIMARY KEY (id)
+con claim_evidence_group u UNIQUE (claim_id, label)
+con claim_evidence_group u UNIQUE (id, claim_id)
+con classification_term c CHECK ((code ~ '^[a-z_]+$'::text))
+con classification_term c CHECK ((scheme = ANY (ARRAY['course'::text, 'meal'::text])))
+con classification_term p PRIMARY KEY (scheme, code)
+con community c CHECK (content.slug_ok(slug))
+con community p PRIMARY KEY (id)
+con community u UNIQUE (slug)
+con cuisine c CHECK (content.slug_ok(slug))
+con cuisine p PRIMARY KEY (id)
+con cuisine u UNIQUE (slug)
+con culinary_association c CHECK (((role <> 'cuisine_membership'::text) OR (cuisine_id IS NOT NULL)))
+con culinary_association c CHECK ((num_nonnulls(dish_id, variant_id) = 1))
+con culinary_association c CHECK ((num_nonnulls(place_id, community_id, cuisine_id) = 1))
+con culinary_association c CHECK ((role = ANY (ARRAY['origin_claim'::text, 'traditional_area'::text, 'popular_in'::text, 'diaspora'::text, 'community_association'::text, 'cuisine_membership'::text, 'influenced_by'::text])))
+con culinary_association f FOREIGN KEY (claim_id) REFERENCES content.claim(id) ON DELETE RESTRICT
+con culinary_association f FOREIGN KEY (community_id) REFERENCES content.community(id) ON DELETE RESTRICT
+con culinary_association f FOREIGN KEY (cuisine_id) REFERENCES content.cuisine(id) ON DELETE RESTRICT
+con culinary_association f FOREIGN KEY (dish_id) REFERENCES content.dish(id) ON DELETE CASCADE
+con culinary_association f FOREIGN KEY (place_id) REFERENCES content.place(id) ON DELETE RESTRICT
+con culinary_association f FOREIGN KEY (variant_id) REFERENCES content.variant(id) ON DELETE CASCADE
+con culinary_association p PRIMARY KEY (id)
+con culinary_name c CHECK (((NOT is_ambiguous) OR (ambiguity_note IS NOT NULL)))
+con culinary_name c CHECK ((kind = ANY (ARRAY['alternative_name'::text, 'spelling'::text, 'translation'::text, 'transliteration'::text, 'regional_name'::text])))
+con culinary_name c CHECK ((language ~ '^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$'::text))
+con culinary_name c CHECK ((num_nonnulls(family_id, dish_id, variant_id) = 1))
+con culinary_name c CHECK ((script ~ '^[A-Z][a-z]{3}$'::text))
+con culinary_name f FOREIGN KEY (dish_id) REFERENCES content.dish(id) ON DELETE CASCADE
+con culinary_name f FOREIGN KEY (family_id) REFERENCES content.dish_family(id) ON DELETE CASCADE
+con culinary_name f FOREIGN KEY (variant_id) REFERENCES content.variant(id) ON DELETE CASCADE
+con culinary_name p PRIMARY KEY (id)
+con culinary_relationship c CHECK (((from_dish_id IS DISTINCT FROM to_dish_id) OR (from_dish_id IS NULL)))
+con culinary_relationship c CHECK (((from_variant_id IS DISTINCT FROM to_variant_id) OR (from_variant_id IS NULL)))
+con culinary_relationship c CHECK ((num_nonnulls(from_dish_id, from_variant_id) = 1))
+con culinary_relationship c CHECK ((num_nonnulls(to_dish_id, to_variant_id) = 1))
+con culinary_relationship c CHECK ((rel_type = ANY (ARRAY['related_to'::text, 'derived_from'::text, 'influenced_by'::text, 'often_confused_with'::text, 'alternative_name_of'::text, 'identity_unresolved'::text])))
+con culinary_relationship f FOREIGN KEY (claim_id) REFERENCES content.claim(id) ON DELETE RESTRICT
+con culinary_relationship f FOREIGN KEY (from_dish_id) REFERENCES content.dish(id) ON DELETE CASCADE
+con culinary_relationship f FOREIGN KEY (from_variant_id) REFERENCES content.variant(id) ON DELETE CASCADE
+con culinary_relationship f FOREIGN KEY (to_dish_id) REFERENCES content.dish(id) ON DELETE CASCADE
+con culinary_relationship f FOREIGN KEY (to_variant_id) REFERENCES content.variant(id) ON DELETE CASCADE
+con culinary_relationship p PRIMARY KEY (id)
+con cultural_review c CHECK ((num_nonnulls(variant_id, version_id) = 1))
+con cultural_review c CHECK ((outcome = ANY (ARRAY['endorsed'::text, 'endorsed_with_changes'::text, 'not_endorsed'::text])))
+con cultural_review c CHECK ((review_level = ANY (ARRAY['community_member'::text, 'subject_expert'::text])))
+con cultural_review f FOREIGN KEY (variant_id) REFERENCES content.variant(id) ON DELETE RESTRICT
+con cultural_review f FOREIGN KEY (version_id) REFERENCES content.recipe_version(id) ON DELETE RESTRICT
+con cultural_review p PRIMARY KEY (id)
+con dish c CHECK (((publication_state <> 'published'::text) OR ((identity_status = 'approved'::text) AND (published_at IS NOT NULL))))
+con dish c CHECK ((identity_status = ANY (ARRAY['approved'::text, 'provisional'::text, 'unresolved'::text, 'rejected'::text])))
+con dish c CHECK ((publication_state = ANY (ARRAY['draft'::text, 'published'::text, 'withdrawn'::text])))
+con dish c CHECK (content.slug_ok(slug))
+con dish p PRIMARY KEY (id)
+con dish u UNIQUE (slug)
+con dish_classification f FOREIGN KEY (dish_id) REFERENCES content.dish(id) ON DELETE CASCADE
+con dish_classification f FOREIGN KEY (scheme, code) REFERENCES content.classification_term(scheme, code) ON DELETE RESTRICT
+con dish_classification p PRIMARY KEY (dish_id, scheme, code)
+con dish_family c CHECK ((publication_state = ANY (ARRAY['draft'::text, 'published'::text, 'withdrawn'::text])))
+con dish_family c CHECK (content.slug_ok(slug))
+con dish_family p PRIMARY KEY (id)
+con dish_family u UNIQUE (slug)
+con dish_family_member f FOREIGN KEY (dish_id) REFERENCES content.dish(id) ON DELETE RESTRICT
+con dish_family_member f FOREIGN KEY (family_id) REFERENCES content.dish_family(id) ON DELETE RESTRICT
+con dish_family_member p PRIMARY KEY (family_id, dish_id)
+con editor p PRIMARY KEY (id)
+con editor u UNIQUE (display_name)
+con equipment c CHECK (content.slug_ok(slug))
+con equipment p PRIMARY KEY (id)
+con equipment u UNIQUE (slug)
+con ingredient c CHECK (((kind <> 'single'::text) OR (NOT composition_declared)))
+con ingredient c CHECK ((NOT ((kind = 'composite'::text) AND (NOT composition_declared) AND (allergen_profile = 'complete'::text))))
+con ingredient c CHECK ((allergen_profile = ANY (ARRAY['complete'::text, 'incomplete'::text])))
+con ingredient c CHECK ((animal_origin = ANY (ARRAY['none'::text, 'meat'::text, 'fish_seafood'::text, 'egg'::text, 'dairy'::text, 'honey'::text, 'unknown'::text])))
+con ingredient c CHECK ((kind = ANY (ARRAY['single'::text, 'composite'::text, 'bundle'::text])))
+con ingredient c CHECK (content.slug_ok(slug))
+con ingredient p PRIMARY KEY (id)
+con ingredient u UNIQUE (slug)
+con ingredient_alias c CHECK (((NOT is_ambiguous) OR (ambiguity_note IS NOT NULL)))
+con ingredient_alias c CHECK ((language ~ '^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$'::text))
+con ingredient_alias c CHECK ((script ~ '^[A-Z][a-z]{3}$'::text))
+con ingredient_alias f FOREIGN KEY (form_id, ingredient_id) REFERENCES content.ingredient_form(id, ingredient_id)
+con ingredient_alias f FOREIGN KEY (ingredient_id) REFERENCES content.ingredient(id) ON DELETE CASCADE
+con ingredient_alias p PRIMARY KEY (id)
+con ingredient_alias u UNIQUE (ingredient_id, alias_key, language)
+con ingredient_allergen c CHECK ((status = ANY (ARRAY['contains'::text, 'may_contain'::text])))
+con ingredient_allergen f FOREIGN KEY (allergen_code) REFERENCES content.allergen(code)
+con ingredient_allergen f FOREIGN KEY (form_id, ingredient_id) REFERENCES content.ingredient_form(id, ingredient_id) ON DELETE CASCADE
+con ingredient_allergen f FOREIGN KEY (ingredient_id) REFERENCES content.ingredient(id) ON DELETE CASCADE
+con ingredient_allergen p PRIMARY KEY (id)
+con ingredient_component c CHECK ((composite_id <> component_id))
+con ingredient_component f FOREIGN KEY (component_id) REFERENCES content.ingredient(id) ON DELETE RESTRICT
+con ingredient_component f FOREIGN KEY (composite_id) REFERENCES content.ingredient(id) ON DELETE CASCADE
+con ingredient_component p PRIMARY KEY (composite_id, component_id)
+con ingredient_form c CHECK (content.slug_ok(slug))
+con ingredient_form f FOREIGN KEY (ingredient_id) REFERENCES content.ingredient(id) ON DELETE CASCADE
+con ingredient_form p PRIMARY KEY (id)
+con ingredient_form u UNIQUE (id, ingredient_id)
+con ingredient_form u UNIQUE (ingredient_id, slug)
+con ingredient_group c CHECK (("position" >= 1))
+con ingredient_group f FOREIGN KEY (version_id) REFERENCES content.recipe_version(id) ON DELETE CASCADE
+con ingredient_group p PRIMARY KEY (id)
+con ingredient_group u UNIQUE (id, version_id)
+con ingredient_group u UNIQUE (version_id, "position")
+con ingredient_relation c CHECK ((ingredient_a < ingredient_b))
+con ingredient_relation c CHECK ((relation = ANY (ARRAY['related'::text, 'commonly_confused'::text])))
+con ingredient_relation f FOREIGN KEY (ingredient_a) REFERENCES content.ingredient(id) ON DELETE CASCADE
+con ingredient_relation f FOREIGN KEY (ingredient_b) REFERENCES content.ingredient(id) ON DELETE CASCADE
+con ingredient_relation p PRIMARY KEY (ingredient_a, ingredient_b, relation)
+con ingredient_unit_conversion c CHECK ((grams_per_unit > (0)::numeric))
+con ingredient_unit_conversion f FOREIGN KEY (form_id, ingredient_id) REFERENCES content.ingredient_form(id, ingredient_id) ON DELETE CASCADE
+con ingredient_unit_conversion f FOREIGN KEY (ingredient_id) REFERENCES content.ingredient(id) ON DELETE CASCADE
+con ingredient_unit_conversion f FOREIGN KEY (source_id) REFERENCES content.source(id) ON DELETE RESTRICT
+con ingredient_unit_conversion f FOREIGN KEY (unit_code) REFERENCES content.unit(code)
+con ingredient_unit_conversion p PRIMARY KEY (id)
+con licence p PRIMARY KEY (code)
+con media_asset c CHECK (((NOT is_ai_generated) OR (ai_disclosure IS NOT NULL)))
+con media_asset c CHECK (((NOT is_ai_generated) OR (depicts = 'illustration'::text)))
+con media_asset c CHECK (((NOT is_edited) OR (edit_note IS NOT NULL)))
+con media_asset c CHECK (((depicts = 'recipe_result'::text) = (recipe_version_id IS NOT NULL)))
+con media_asset c CHECK (((public_state = 'not_public'::text) OR ((public_reviewed_by IS NOT NULL) AND (public_reviewed_at IS NOT NULL))))
+con media_asset c CHECK (((source_url IS NULL) OR (source_url ~ '^https?://'::text)))
+con media_asset c CHECK ((depicts = ANY (ARRAY['documentary_dish'::text, 'recipe_result'::text, 'illustration'::text, 'place'::text, 'ingredient'::text])))
+con media_asset c CHECK ((flags <@ ARRAY['branding'::text, 'identifiable_person'::text, 'authorship_doubt'::text, 'low_resolution'::text]))
+con media_asset c CHECK ((public_state = ANY (ARRAY['not_public'::text, 'approved'::text])))
+con media_asset c CHECK ((rights_check = ANY (ARRAY['pending'::text, 'cleared'::text, 'rejected'::text])))
+con media_asset f FOREIGN KEY (licence_code) REFERENCES content.licence(code)
+con media_asset f FOREIGN KEY (public_reviewed_by) REFERENCES content.editor(id)
+con media_asset f FOREIGN KEY (recipe_version_id) REFERENCES content.recipe_version(id) ON DELETE RESTRICT
+con media_asset p PRIMARY KEY (id)
+con media_asset u UNIQUE (storage_key)
+con media_link c CHECK ((num_nonnulls(dish_id, variant_id, recipe_id) = 1))
+con media_link c CHECK ((role = ANY (ARRAY['hero'::text, 'gallery'::text, 'inline'::text])))
+con media_link f FOREIGN KEY (dish_id) REFERENCES content.dish(id) ON DELETE CASCADE
+con media_link f FOREIGN KEY (media_id) REFERENCES content.media_asset(id) ON DELETE CASCADE
+con media_link f FOREIGN KEY (recipe_id) REFERENCES content.recipe(id) ON DELETE CASCADE
+con media_link f FOREIGN KEY (variant_id) REFERENCES content.variant(id) ON DELETE CASCADE
+con place c CHECK (((kind <> ALL (ARRAY['historical_region'::text, 'historical_polity'::text])) OR is_historical))
+con place c CHECK (((lat >= ('-90'::integer)::numeric) AND (lat <= (90)::numeric)))
+con place c CHECK (((lat IS NULL) = (lng IS NULL)))
+con place c CHECK (((lng >= ('-180'::integer)::numeric) AND (lng <= (180)::numeric)))
+con place c CHECK (((valid_to_year IS NULL) OR (valid_from_year IS NULL) OR (valid_to_year >= valid_from_year)))
+con place c CHECK ((kind = ANY (ARRAY['country'::text, 'state'::text, 'province'::text, 'district'::text, 'city'::text, 'town'::text, 'neighbourhood'::text, 'historical_region'::text, 'historical_polity'::text, 'culinary_area'::text])))
+con place c CHECK ((wikidata_qid ~ '^Q[1-9][0-9]*$'::text))
+con place c CHECK (content.slug_ok(slug))
+con place p PRIMARY KEY (id)
+con place u UNIQUE (slug)
+con place u UNIQUE (wikidata_qid)
+con place_link c CHECK ((from_place_id <> to_place_id))
+con place_link c CHECK ((link_type = ANY (ARRAY['contained_in'::text, 'overlaps'::text, 'historically_related_to'::text])))
+con place_link f FOREIGN KEY (from_place_id) REFERENCES content.place(id) ON DELETE CASCADE
+con place_link f FOREIGN KEY (to_place_id) REFERENCES content.place(id) ON DELETE CASCADE
+con place_link p PRIMARY KEY (id)
+con place_link u UNIQUE (from_place_id, to_place_id, link_type, valid_from_year)
+con preparation_state c CHECK (content.slug_ok(slug))
+con preparation_state p PRIMARY KEY (id)
+con preparation_state u UNIQUE (slug)
+con publication_event c CHECK ((action = ANY (ARRAY['publish'::text, 'replace'::text, 'withdraw'::text, 'approve'::text, 'unapprove'::text, 'auto_withdraw'::text])))
+con publication_event c CHECK ((entity = ANY (ARRAY['dish'::text, 'variant'::text, 'recipe'::text, 'dish_family'::text, 'claim'::text, 'characteristic'::text, 'media'::text])))
+con publication_event f FOREIGN KEY (performed_by) REFERENCES content.editor(id)
+con publication_event p PRIMARY KEY (id)
+con recipe c CHECK (content.slug_ok(slug))
+con recipe f FOREIGN KEY (dish_id) REFERENCES content.dish(id) ON DELETE RESTRICT
+con recipe f FOREIGN KEY (variant_id, dish_id) REFERENCES content.variant(id, dish_id) ON DELETE RESTRICT
+con recipe p PRIMARY KEY (id)
+con recipe u UNIQUE (id, dish_id)
+con recipe u UNIQUE (slug)
+con recipe_ingredient c CHECK (("position" >= 1))
+con recipe_ingredient c CHECK (((quantity_max IS NULL) OR ((quantity_min IS NOT NULL) AND (quantity_max >= quantity_min))))
+con recipe_ingredient c CHECK (((quantity_min IS NOT NULL) OR (qualitative_amount IS NOT NULL) OR is_optional))
+con recipe_ingredient c CHECK (((quantity_min IS NULL) = (unit_code IS NULL)))
+con recipe_ingredient c CHECK ((alternative_set >= 1))
+con recipe_ingredient c CHECK ((line_role = ANY (ARRAY['eaten'::text, 'not_eaten_contact'::text])))
+con recipe_ingredient c CHECK ((qualitative_amount = ANY (ARRAY['to_taste'::text, 'as_needed'::text, 'for_frying'::text, 'for_garnish'::text])))
+con recipe_ingredient c CHECK ((quantity_min > (0)::numeric))
+con recipe_ingredient f FOREIGN KEY (form_id, ingredient_id) REFERENCES content.ingredient_form(id, ingredient_id)
+con recipe_ingredient f FOREIGN KEY (group_id, version_id) REFERENCES content.ingredient_group(id, version_id) ON DELETE CASCADE
+con recipe_ingredient f FOREIGN KEY (ingredient_id) REFERENCES content.ingredient(id) ON DELETE RESTRICT
+con recipe_ingredient f FOREIGN KEY (prep_state_id) REFERENCES content.preparation_state(id)
+con recipe_ingredient f FOREIGN KEY (unit_code) REFERENCES content.unit(code)
+con recipe_ingredient f FOREIGN KEY (version_id) REFERENCES content.recipe_version(id) ON DELETE CASCADE
+con recipe_ingredient p PRIMARY KEY (id)
+con recipe_ingredient u UNIQUE (group_id, "position")
+con recipe_publication f FOREIGN KEY (published_by) REFERENCES content.editor(id)
+con recipe_publication f FOREIGN KEY (recipe_id) REFERENCES content.recipe(id) ON DELETE RESTRICT
+con recipe_publication f FOREIGN KEY (version_id, recipe_id) REFERENCES content.recipe_version(id, recipe_id)
+con recipe_publication p PRIMARY KEY (recipe_id)
+con recipe_step c CHECK (("position" >= 1))
+con recipe_step c CHECK (((timer_seconds IS NULL) OR (timer_label IS NOT NULL)))
+con recipe_step c CHECK ((timer_seconds > 0))
+con recipe_step f FOREIGN KEY (version_id) REFERENCES content.recipe_version(id) ON DELETE CASCADE
+con recipe_step p PRIMARY KEY (id)
+con recipe_step u UNIQUE (version_id, "position")
+con recipe_step_technique f FOREIGN KEY (step_id) REFERENCES content.recipe_step(id) ON DELETE CASCADE
+con recipe_step_technique f FOREIGN KEY (technique_id) REFERENCES content.technique(id) ON DELETE RESTRICT
+con recipe_step_technique p PRIMARY KEY (step_id, technique_id)
+con recipe_version c CHECK (((based_on_version_id IS NULL) OR (change_summary IS NOT NULL)))
+con recipe_version c CHECK (((locked_at IS NULL) OR (locked_by IS NOT NULL)))
+con recipe_version c CHECK (((scale_max IS NULL) OR (scale_min IS NULL) OR (scale_max >= scale_min)))
+con recipe_version c CHECK ((active_min >= 0))
+con recipe_version c CHECK ((cooking_min >= 0))
+con recipe_version c CHECK ((difficulty = ANY (ARRAY['easy'::text, 'medium'::text, 'hard'::text])))
+con recipe_version c CHECK ((marinating_min >= 0))
+con recipe_version c CHECK ((resting_min >= 0))
+con recipe_version c CHECK ((scale_min > (0)::numeric))
+con recipe_version c CHECK ((total_min >= 0))
+con recipe_version c CHECK ((version_no >= 1))
+con recipe_version c CHECK ((yield_servings > 0))
+con recipe_version f FOREIGN KEY (based_on_version_id) REFERENCES content.recipe_version(id)
+con recipe_version f FOREIGN KEY (locked_by) REFERENCES content.editor(id)
+con recipe_version f FOREIGN KEY (recipe_id) REFERENCES content.recipe(id) ON DELETE RESTRICT
+con recipe_version p PRIMARY KEY (id)
+con recipe_version u UNIQUE (id, recipe_id)
+con recipe_version u UNIQUE (recipe_id, version_no)
+con recipe_version_claim c CHECK ((reliance = ANY (ARRAY['characteristic'::text, 'optional_feature'::text])))
+con recipe_version_claim f FOREIGN KEY (claim_id) REFERENCES content.claim(id) ON DELETE RESTRICT
+con recipe_version_claim f FOREIGN KEY (version_id) REFERENCES content.recipe_version(id) ON DELETE CASCADE
+con recipe_version_claim p PRIMARY KEY (version_id, claim_id)
+con recipe_version_equipment f FOREIGN KEY (equipment_id) REFERENCES content.equipment(id) ON DELETE RESTRICT
+con recipe_version_equipment f FOREIGN KEY (version_id) REFERENCES content.recipe_version(id) ON DELETE CASCADE
+con recipe_version_equipment p PRIMARY KEY (version_id, equipment_id)
+con source c CHECK (((doi IS NULL) OR (doi ~ '^10\.[0-9]{4,9}/\S+$'::text)))
+con source c CHECK (((isbn IS NULL) OR (isbn ~ '^(97[89])?[0-9]{9}[0-9X]$'::text)))
+con source c CHECK (((published_precision = 'unknown'::text) OR (published_on IS NOT NULL)))
+con source c CHECK (((replaced_by IS NULL) OR (replaced_by <> id)))
+con source c CHECK (((restricted_reason IS NULL) OR (permitted_use = 'no_use'::text)))
+con source c CHECK (((source_type <> 'interview'::text) OR ((interview_ref IS NOT NULL) AND (consent_recorded_at IS NOT NULL))))
+con source c CHECK (((source_type <> 'interview'::text) OR (provenance = 'interview'::text)))
+con source c CHECK (((url IS NULL) OR (url ~ '^https?://'::text)))
+con source c CHECK ((credibility = ANY (ARRAY['A'::text, 'B'::text, 'C'::text, 'D'::text])))
+con source c CHECK ((num_nonnulls(url, doi, isbn, archive_ref, interview_ref) >= 1))
+con source c CHECK ((permitted_use = ANY (ARRAY['cite_only'::text, 'reuse_with_attribution'::text, 'no_use'::text])))
+con source c CHECK ((provenance = ANY (ARRAY['consulted_online'::text, 'library_copy'::text, 'owned_copy'::text, 'archive_visit'::text, 'provided_by_rights_holder'::text, 'interview'::text])))
+con source c CHECK ((published_precision = ANY (ARRAY['day'::text, 'month'::text, 'year'::text, 'unknown'::text])))
+con source c CHECK ((read_status = ANY (ARRAY['not_read'::text, 'extract_only'::text, 'read_in_full'::text])))
+con source c CHECK ((source_key ~ '^S[0-9]{2,5}$'::text))
+con source c CHECK ((source_type = ANY (ARRAY['web_page'::text, 'news_article'::text, 'official_page'::text, 'book'::text, 'book_chapter'::text, 'journal_article'::text, 'archive_record'::text, 'interview'::text, 'wiki'::text, 'dataset'::text, 'cookbook'::text])))
+con source f FOREIGN KEY (licence_code) REFERENCES content.licence(code)
+con source f FOREIGN KEY (replaced_by) REFERENCES content.source(id)
+con source p PRIMARY KEY (id)
+con source u UNIQUE (source_key)
+con technique c CHECK (content.slug_ok(slug))
+con technique p PRIMARY KEY (id)
+con technique u UNIQUE (slug)
+con unit c CHECK (((dimension = ANY (ARRAY['mass'::text, 'volume'::text])) = (to_base IS NOT NULL)))
+con unit c CHECK ((code ~ '^[a-z_]+$'::text))
+con unit c CHECK ((dimension = ANY (ARRAY['mass'::text, 'volume'::text, 'count'::text, 'length'::text, 'drops'::text])))
+con unit p PRIMARY KEY (code)
+con variant c CHECK (((publication_state <> 'published'::text) OR ((identity_status = 'approved'::text) AND (published_at IS NOT NULL))))
+con variant c CHECK ((identity_status = ANY (ARRAY['approved'::text, 'provisional'::text, 'rejected'::text])))
+con variant c CHECK ((publication_state = ANY (ARRAY['draft'::text, 'published'::text, 'withdrawn'::text])))
+con variant c CHECK (content.slug_ok(slug))
+con variant f FOREIGN KEY (dish_id) REFERENCES content.dish(id) ON DELETE RESTRICT
+con variant p PRIMARY KEY (id)
+con variant u UNIQUE (dish_id, name_key)
+con variant u UNIQUE (dish_id, slug)
+con variant u UNIQUE (id, dish_id)
+con variant_characteristic c CHECK (((public_state = 'not_public'::text) OR ((public_reviewed_by IS NOT NULL) AND (public_reviewed_at IS NOT NULL))))
+con variant_characteristic c CHECK ((aspect = ANY (ARRAY['rice'::text, 'protein'::text, 'method'::text, 'cooking_liquid'::text, 'distinctive_addition'::text, 'heat_level'::text, 'fat'::text, 'tomato'::text, 'accompaniment'::text, 'occasion'::text, 'texture'::text, 'other'::text])))
+con variant_characteristic c CHECK ((public_state = ANY (ARRAY['not_public'::text, 'approved'::text])))
+con variant_characteristic c CHECK ((typicality = ANY (ARRAY['typical'::text, 'common_alternative'::text, 'optional'::text, 'disputed'::text])))
+con variant_characteristic f FOREIGN KEY (claim_id) REFERENCES content.claim(id) ON DELETE RESTRICT
+con variant_characteristic f FOREIGN KEY (ingredient_id) REFERENCES content.ingredient(id) ON DELETE RESTRICT
+con variant_characteristic f FOREIGN KEY (public_reviewed_by) REFERENCES content.editor(id)
+con variant_characteristic f FOREIGN KEY (variant_id) REFERENCES content.variant(id) ON DELETE CASCADE
+con variant_characteristic p PRIMARY KEY (id)
+con variant_criterion c CHECK (((criterion >= 1) AND (criterion <= 4)))
+con variant_criterion c CHECK ((result = ANY (ARRAY['pass'::text, 'partial'::text, 'fail'::text, 'unresolved'::text])))
+con variant_criterion f FOREIGN KEY (assessed_by) REFERENCES content.editor(id)
+con variant_criterion f FOREIGN KEY (variant_id) REFERENCES content.variant(id) ON DELETE CASCADE
+con variant_criterion p PRIMARY KEY (variant_id, criterion)
+con verification_event c CHECK (((step <> 'editorial_reviewed'::text) OR (outcome <> 'passed'::text) OR content.checklist_complete(checklist)))
+con verification_event c CHECK (((step <> 'kitchen_tested'::text) OR (outcome <> 'passed'::text) OR content.kitchen_log_complete(kitchen_log)))
+con verification_event c CHECK ((length(btrim(note)) >= 5))
+con verification_event c CHECK ((outcome = ANY (ARRAY['passed'::text, 'failed'::text, 'revoked'::text])))
+con verification_event c CHECK ((step = ANY (ARRAY['source_verified'::text, 'editorial_reviewed'::text, 'kitchen_tested'::text])))
+con verification_event f FOREIGN KEY (performed_by) REFERENCES content.editor(id)
+con verification_event f FOREIGN KEY (version_id) REFERENCES content.recipe_version(id) ON DELETE RESTRICT
+con verification_event p PRIMARY KEY (id)
+idx change_log CREATE INDEX ON audit.change_log USING btree (table_name, row_id, changed_at DESC)
+idx claim CREATE INDEX ON content.claim USING btree (dish_id)
+idx claim CREATE INDEX ON content.claim USING btree (variant_id)
+idx claim_evidence CREATE INDEX ON content.claim_evidence USING btree (source_id)
+idx culinary_association CREATE INDEX ON content.culinary_association USING btree (community_id)
+idx culinary_association CREATE INDEX ON content.culinary_association USING btree (dish_id)
+idx culinary_association CREATE INDEX ON content.culinary_association USING btree (place_id)
+idx culinary_association CREATE INDEX ON content.culinary_association USING btree (variant_id)
+idx culinary_name CREATE INDEX ON content.culinary_name USING btree (name_key)
+idx culinary_name CREATE UNIQUE INDEX ON content.culinary_name USING btree (COALESCE(family_id, (0)::bigint), COALESCE(dish_id, (0)::bigint), COALESCE(variant_id, (0)::bigint), name_key, language)
+idx culinary_relationship CREATE UNIQUE INDEX ON content.culinary_relationship USING btree (COALESCE(from_dish_id, (0)::bigint), COALESCE(from_variant_id, (0)::bigint), COALESCE(to_dish_id, (0)::bigint), COALESCE(to_variant_id, (0)::bigint), rel_type)
+idx dish CREATE UNIQUE INDEX ON content.dish USING btree (name_key)
+idx dish_family_member CREATE INDEX ON content.dish_family_member USING btree (dish_id)
+idx ingredient_alias CREATE INDEX ON content.ingredient_alias USING btree (alias_key)
+idx ingredient_allergen CREATE UNIQUE INDEX ON content.ingredient_allergen USING btree (ingredient_id, COALESCE(form_id, (0)::bigint), allergen_code)
+idx ingredient_unit_conversion CREATE UNIQUE INDEX ON content.ingredient_unit_conversion USING btree (ingredient_id, COALESCE(form_id, (0)::bigint), unit_code)
+idx media_link CREATE UNIQUE INDEX ON content.media_link USING btree (media_id, COALESCE(dish_id, (0)::bigint), COALESCE(variant_id, (0)::bigint), COALESCE(recipe_id, (0)::bigint))
+idx place CREATE INDEX ON content.place USING btree (lat, lng) WHERE (lat IS NOT NULL)
+idx place_link CREATE INDEX ON content.place_link USING btree (to_place_id, link_type)
+idx recipe CREATE INDEX ON content.recipe USING btree (dish_id)
+idx recipe CREATE INDEX ON content.recipe USING btree (variant_id)
+idx recipe_ingredient CREATE INDEX ON content.recipe_ingredient USING btree (ingredient_id)
+idx recipe_ingredient CREATE INDEX ON content.recipe_ingredient USING btree (version_id)
+idx variant_characteristic CREATE INDEX ON content.variant_characteristic USING btree (variant_id, aspect)
+idx verification_event CREATE INDEX ON content.verification_event USING btree (version_id, step, performed_at DESC)

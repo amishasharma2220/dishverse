@@ -1,0 +1,173 @@
+NOTICE:  database "dv_test" does not exist, skipping
+== bootstrap (administrator)
+== schema, rules, views, privileges and fixtures (as dv_owner)
+== regression tests
+  n  |                                                    test                                                     | result |                                 detail                                 
+-----+-------------------------------------------------------------------------------------------------------------+--------+------------------------------------------------------------------------
+   1 | T01 recipe variant must belong to its dish                                                                  | PASS   | insert or update on table "recipe" violates foreign key constraint "re
+   2 | T03 optional variant: recipe saved with no variant                                                          | PASS   | 
+   3 | T04 duplicate dish identity by name                                                                         | PASS   | duplicate key value violates unique constraint "dish_name_key_uq"
+   4 | T06 shared alias must be marked ambiguous                                                                   | PASS   | alias "haldi" (hi-Latn) is used by several ingredients; mark every use
+   5 | T07 one Devanagari alias maps to two ingredients when flagged                                               | PASS   | 
+   6 | T08 incomplete draft is saved and validation lists its gaps                                                 | PASS   | 
+   7 | T09 incomplete draft cannot be locked                                                                       | PASS   | version 4 has 5 validation problem(s); see content.validate_version
+   8 | R23 editor cannot lock by writing locked_at directly                                                        | PASS   | permission denied for table recipe_version
+   9 | R25 a version cannot be inserted already locked                                                             | PASS   | permission denied for table recipe_version
+  10 | T10 complete draft locks through lock_version                                                               | PASS   | 
+  11 | T11 locked version quantity cannot change                                                                   | PASS   | recipe_ingredient belongs to locked recipe version 3
+  12 | T12 locked version times cannot change                                                                      | PASS   | recipe version 3 is locked; create a new version for material changes
+  13 | R28 the 2.6 custom setting no longer authorises edits to a locked version                                   | PASS   | recipe version 3 is locked; create a new version for material changes
+  14 | T13 metadata correction allowed through the controlled function and audited                                 | PASS   | 
+  15 | T14 material column cannot use the correction path                                                          | PASS   | column total_min is material; create a new version instead
+  16 | R29a ingredient note cannot be edited directly on a locked version                                          | PASS   | recipe_ingredient belongs to locked recipe version 3
+  17 | R29b ingredient note corrected through the controlled function and audited                                  | PASS   | 
+  18 | T19 a new version starts at Draft and unlocked; nothing inherited                                           | PASS   | 
+  19 | R26 ingredient line cannot move from a locked version to a draft                                            | PASS   | recipe_ingredient rows cannot move between recipe versions
+  20 | R27 step technique cannot move from a locked step to a draft step                                           | PASS   | recipe_step_technique rows cannot move between recipe versions
+  21 | R26b draft line cannot move onto a locked version                                                           | PASS   | recipe_step rows cannot move between recipe versions
+  22 | T15 unlocked draft cannot be verified                                                                       | PASS   | only a locked version can be verified (version 4)
+  23 | T16 steps cannot be skipped                                                                                 | PASS   | cannot record kitchen_tested now: the earlier steps must have passed a
+  24 | R37a editor cannot insert verification events directly                                                      | PASS   | permission denied for table verification_event
+  25 | T17 status is derived from events                                                                           | PASS   | 
+  26 | R31 a step that does not count cannot be revoked                                                            | PASS   | cannot revoke editorial_reviewed: it does not currently count (status 
+  27 | R06 an empty checklist cannot pass editorial review                                                         | PASS   | new row for relation "verification_event" violates check constraint "v
+  28 | R07 a checklist with one item unchecked cannot pass                                                         | PASS   | new row for relation "verification_event" violates check constraint "v
+  29 | T20 Source verified is not enough to go live                                                                | PASS   | only Editorial reviewed or higher can go live (status source_verified)
+  30 | R01 a source not read in full blocks the claim                                                              | PASS   | 
+  31 | R02 two articles quoting one person count as one source                                                     | PASS   | 
+  32 | R04 a C-credibility source does not count toward verification                                               | PASS   | 
+  33 | R05 a no_use (research-only) source cannot support a claim                                                  | PASS   | 
+  34 | R03a one source alone does not verify a claim                                                               | PASS   | 
+  35 | R03b a documented exception allows a single credible source                                                 | PASS   | 
+  36 | R03c an exception needs a real justification                                                                | PASS   | new row for relation "claim_evidence_exception" violates check constra
+  37 | R09a Source verified refused while a relied claim breaks the evidence rules                                 | PASS   | Source verified refused: claims do not meet the evidence rules: C9025 
+  38 | R09b a disputed claim cannot be relied on as a defining characteristic                                      | PASS   | Source verified refused: claims do not meet the evidence rules: C9025 
+  39 | R09c a disputed claim is accepted as an optional feature (Thalassery raisins)                               | PASS   | 
+  40 | T21 recipe cannot go live while its dish is unpublished                                                     | PASS   | the dish is not published
+  41 | R17a dish and first recipe publish together in one transaction                                              | PASS   | 
+  42 | R17b dish, variant and first recipe publish together (no circular prerequisite)                             | PASS   | 
+  43 | R37b editor cannot write the publication pointer directly                                                   | PASS   | permission denied for table recipe_publication
+  44 | R37c editor cannot publish a variant by writing its state                                                   | PASS   | permission denied for table variant
+  45 | R37d editor cannot approve a claim by writing its state                                                     | PASS   | permission denied for table claim
+  46 | R37e editor cannot write the audit trail                                                                    | PASS   | permission denied for table publication_event
+  47 | T05 provisional variant cannot be published (even by the owner)                                             | PASS   | new row for relation "variant" violates check constraint "variant_chec
+  48 | T23 publication pointer cannot point at an unlocked draft (even for the owner)                              | PASS   | cannot publish an unlocked draft
+  49 | R18 a published variant needs a live recipe (checked at commit)                                             | PASS   | published variant 3 has no live Editorial reviewed recipe
+  50 | R24 the owner cannot lock an invalid draft by writing locked_at                                             | PASS   | version 4 does not pass validation and cannot be locked
+  51 | R55 an approved variant must pass all four criteria                                                         | PASS   | variant 6 is approved but has not passed all four regional-variant cri
+  52 | T18 verification history is append-only (even for the owner)                                                | PASS   | verification_event is append-only; record a new event instead
+  53 | T18b editor cannot delete verification history                                                              | PASS   | permission denied for table verification_event
+  54 | T22 public view shows the approved version, not the newer draft (v2)                                        | PASS   | 
+  55 | T24 provisional variant absent from public views                                                            | PASS   | 
+  56 | R16a approved variants with no live recipe are not public                                                   | PASS   | 
+  57 | R16b variants with a live recipe are public                                                                 | PASS   | 
+  58 | R10 unapproved claims are not public                                                                        | PASS   | 
+  59 | R13a an approved disputed claim is public and labelled Disputed                                             | PASS   | 
+  60 | R13b a disputed claim needs a review note to be approved                                                    | PASS   | a disputed claim needs a review note explaining how it is labelled
+  61 | R13c a claim with an unread source cannot be approved at all                                                | PASS   | claim C9018 cannot be approved: source_not_read_in_full
+  62 | R12a an unsupported legend needs a review note                                                              | PASS   | a unsupported claim needs a review note explaining how it is labelled
+  63 | R12b an unsupported claim cannot describe a characteristic                                                  | PASS   | an unsupported claim cannot describe a characteristic
+  64 | R14 a disputed claim cannot back a "typical" characteristic                                                 | PASS   | typicality must be "disputed" exactly when its claim is disputed
+  65 | R12c an approved legend is shown labelled as unsupported                                                    | PASS   | 
+  66 | R12d a legend is never placed on the map or in place results                                                | PASS   | 
+  67 | R15 unapproved characteristics stay private                                                                 | PASS   | 
+  68 | R11a editing an approved claim withdraws its approval automatically                                         | PASS   | 
+  69 | R11b a recipe relying on that claim, and its variant, leave the public views at once                        | PASS   | 
+  70 | R11c re-approval restores it                                                                                | PASS   | 
+  71 | R19 an association backed by an unapproved claim stays out of place results                                 | PASS   | 
+  72 | R19b an approved association is found through the place hierarchy                                           | PASS   | 
+  73 | T25 (changed in 2.6B) optional cashew beside an undeclared blend gives unknown, not "only if optional used" | PASS   | 
+  74 | T26 undeclared garam masala makes peanut unknown, never "free from"                                         | PASS   | 
+  75 | T27 ghee and yoghurt give "contains milk"                                                                   | PASS   | 
+  76 | R48a cashew OR potato: tree nut depends on the choice                                                       | PASS   | 
+  77 | R48b ghee OR yoghurt: every choice contains milk                                                            | PASS   | 
+  78 | R48c optional egg                                                                                           | PASS   | 
+  79 | R48d form-specific allergen: flour-dusted raisins contain wheat                                             | PASS   | 
+  80 | R48e plain raisins (another form) do not                                                                    | PASS   | 
+  81 | R48f "does not contain" only when every part is fully declared                                              | PASS   | 
+  82 | R49 a composition cycle is refused                                                                          | PASS   | ingredient component would create a composition cycle
+  83 | R50a a composition deeper than the traversal limit is unknown, never free                                   | PASS   | 
+  84 | R50b the same chain within the limit resolves fully                                                         | PASS   | 
+  85 | R51a chicken biryani: not vegetarian, no egg, not vegan                                                     | PASS   | 
+  86 | R51b optional egg: vegetarian if omitted (egg-excluding definition), egg optional, not vegan (dairy)        | PASS   | 
+  87 | R51c chicken OR potato: depends on the choice                                                               | PASS   | 
+  88 | R51d unknown animal origin is never called vegetarian                                                       | PASS   | 
+  89 | T28 containment cycle rejected                                                                              | PASS   | place link would create a containment cycle
+  90 | T29 self link rejected                                                                                      | PASS   | new row for relation "place_link" violates check constraint "place_lin
+  91 | T31 a source needs a locator                                                                                | PASS   | new row for relation "source" violates check constraint "source_check"
+  92 | T32 an interview needs recorded consent                                                                     | PASS   | new row for relation "source" violates check constraint "source_check1
+  93 | R56a a restricted dataset must be marked no_use                                                             | PASS   | new row for relation "source" violates check constraint "source_check4
+  94 | T33 an assessed claim needs a rationale                                                                     | PASS   | new row for relation "claim" violates check constraint "claim_check1"
+  95 | T30 Kerala finds Thalassery through the hierarchy                                                           | PASS   | 
+  96 | R56b a no_use source is never shown publicly                                                                | PASS   | 
+  97 | R44a same ingredient, same form: exact                                                                      | PASS   | 
+  98 | R44b ground cassia vs whole cassia: related, not exact                                                      | PASS   | 
+  99 | R44c related rices: related                                                                                 | PASS   | 
+ 100 | R47 an optional ingredient is shown as optional                                                             | PASS   | 
+ 101 | R45a cross-dish comparison rejected                                                                         | PASS   | not public variants of pulao: thalassery, ambur
+ 102 | R45b recipes from different dishes rejected                                                                 | PASS   | recipes must belong to the same dish
+ 103 | R45c a recipe with no regional variant cannot stand in for one                                              | PASS   | each recipe must represent a different regional variant
+ 104 | R46a one variant is not a comparison                                                                        | PASS   | choose two or three different variants
+ 105 | R46b duplicates rejected                                                                                    | PASS   | choose two or three different variants
+ 106 | R46c four rejected                                                                                          | PASS   | choose two or three different variants
+ 107 | R46d an unpublished variant cannot be compared                                                              | PASS   | not public variants of biryani: memoni
+ 108 | T37 comparison keeps missing information explicit                                                           | PASS   | 
+ 109 | T38 comparison keeps disputed characteristics labelled                                                      | PASS   | 
+ 110 | R52a teaspoon of turmeric converts with its own recorded density (estimate flagged)                         | PASS   | 
+ 111 | R52b no recorded conversion: no grams are guessed                                                           | PASS   | 
+ 112 | R53 course and meal classification is public                                                                | PASS   | 
+ 113 | R54 techniques and equipment are public for live recipes                                                    | PASS   | 
+ 114 | R57 a search for an ingredient form finds that form                                                         | PASS   | 
+ 115 | R59 ingredient results link to the public recipes that use them                                             | PASS   | 
+ 116 | R58 ingredients used only in drafts are not searchable                                                      | PASS   | 
+ 117 | R20a a non-commercial licence cannot be approved                                                            | PASS   | media 1 cannot be approved: licence_not_commercial
+ 118 | R20b an image with an identifiable person cannot be approved                                                | PASS   | media 2 cannot be approved: blocking_flag
+ 119 | R20c an AI image needs a visible disclosure                                                                 | PASS   | new row for relation "media_asset" violates check constraint "media_as
+ 120 | R20d an AI image can never be documentary                                                                   | PASS   | new row for relation "media_asset" violates check constraint "media_as
+ 121 | R20e editor cannot approve media by writing its state                                                       | PASS   | permission denied for table media_asset
+ 122 | R20f unapproved and non-commercial media never public                                                       | PASS   | 
+ 123 | R20g a recipe-result photo stays hidden until that version is kitchen tested                                | PASS   | 
+ 124 | R08a an incomplete kitchen log cannot pass                                                                  | PASS   | new row for relation "verification_event" violates check constraint "v
+ 125 | R08b a complete kitchen log passes                                                                          | PASS   | 
+ 126 | R20h the recipe-result photo appears once kitchen tested                                                    | PASS   | 
+ 127 | R16c the last live recipe of a variant cannot be withdrawn alone                                            | PASS   | this is the last live recipe of variant 4; withdraw the variant too (p
+ 128 | R30a revoking Source verified drops the version to Draft                                                    | PASS   | 
+ 129 | R30b the live recipe and its now-empty variant are withdrawn automatically                                  | PASS   | 
+ 130 | R30c both withdrawals are audited                                                                           | PASS   | 
+ 131 | R30d the withdrawn variant leaves search                                                                    | PASS   | 
+ 132 | R30e the earlier editorial review and kitchen test no longer count after re-verification                    | PASS   | 
+ 133 | R30f the stale review cannot be used to publish                                                             | PASS   | only Editorial reviewed or higher can go live (status source_verified)
+ 134 | R30g after a fresh review it is live again at Editorial reviewed; the old kitchen photo stays hidden        | PASS   | 
+ 135 | T34 "biriyani" finds the dish (alias)                                                                       | PASS   | 
+ 136 | T35 provisional variant not searchable                                                                      | PASS   | 
+ 137 | T36 broader label leads to Thalassery and is flagged                                                        | PASS   | 
+ 138 | R32a web reader can read every public view (16)                                                             | PASS   | 
+ 139 | R32b web reader can call every public function                                                              | PASS   | 
+ 140 | R32c web reader actually receives published rows (not just permission)                                      | PASS   | 
+ 141 | R33 web reader cannot read any editorial or audit table or view                                             | PASS   | 
+ 142 | R34 web reader cannot read the raw search index                                                             | PASS   | permission denied for materialized view search_entry
+ 143 | R35 web reader cannot run editorial operations                                                              | PASS   | permission denied for schema content
+ 144 | R36a web reader cannot write through an updatable public view                                               | PASS   | permission denied for view dish
+ 145 | R36b web reader cannot insert anywhere                                                                      | PASS   | permission denied for view dish
+ 146 | R36c web reader cannot refresh the index                                                                    | PASS   | must be owner of materialized view search_entry
+ 147 | R38 every schema, table, view, sequence and function is owned by dv_owner                                   | PASS   | 
+ 148 | R39 no function in content, pub or audit is executable by PUBLIC                                            | PASS   | 
+ 149 | R40a every SECURITY DEFINER function pins search_path to pg_catalog, ext, pg_temp                           | PASS   | 
+ 150 | R40b exactly the 17 reviewed functions are SECURITY DEFINER                                                 | PASS   | 
+ 151 | R40c no schema on any search path is writable by PUBLIC                                                     | PASS   | 
+ 152 | R41 default privileges: a newly created function is not executable by PUBLIC or the web reader              | PASS   | 
+ 153 | R42 roles do not inherit from each other                                                                    | PASS   | 
+ 154 | R21 a stale index entry is filtered out at query time after revocation                                      | PASS   | 
+
+ passed | failed | total 
+--------+--------+-------
+    154 |      0 |   154
+
+== concurrency tests
+PASS  C1 double lock: first wins, second waits and is refused
+PASS  C2 edit vs lock: lock waits for the edit, then validation sees it and refuses
+PASS  C3 lock vs insert: the insert waits, then is refused because the version is locked
+PASS  C4 concurrent publication: serialised; audit shows publish then replace with the right previous version
+PASS  C5 revocation vs publication: publication waits, then sees the revocation and is refused
+concurrency: 5 passed, 0 failed
+ALL CHECKS PASSED

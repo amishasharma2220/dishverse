@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+# Dishverse Phase 2.6B concurrency tests: two real sessions race each other.
+# Session A opens a transaction and holds it; session B starts 0.4 s later and must wait, then
+# see A's committed result. Runs after 08_tests.sql on the same disposable database.
+set -uo pipefail
+DB=${1:-dv_test}
+PSQL=(psql -X -q -At -v ON_ERROR_STOP=1 -d "$DB")
+fail=0; pass=0
+TMP=$(mktemp -d)
+
+sql() { "${PSQL[@]}" -c "SET ROLE dv_editor" -c "$1"; }
+race() {   # race NAME "A statements" "B statements"
+  local name=$1
+  ( "${PSQL[@]}" -c "SET ROLE dv_editor" -c "BEGIN" -c "$2" -c "SELECT pg_sleep(1.5)" -c "COMMIT" >"$TMP/$name.a" 2>&1; echo $? >"$TMP/$name.a.rc" ) &
+  sleep 0.4
+  ( "${PSQL[@]}" -c "SET ROLE dv_editor" -c "$3" >"$TMP/$name.b" 2>&1; echo $? >"$TMP/$name.b.rc" ) &
+  wait
+}
+check() {  # check NAME DESCRIPTION CONDITION
+  if eval "$3"; then echo "PASS  $1 $2"; pass=$((pass+1));
+  else echo "FAIL  $1 $2"; echo "  A: $(cat "$TMP/$1.a" 2>/dev/null | tr '\n' ' ')"; echo "  B: $(cat "$TMP/$1.b" 2>/dev/null | tr '\n' ' ')"; fail=$((fail+1)); fi
+}
+val() { "${PSQL[@]}" -c "$1"; }
+
+# ---------- setup: synthetic drafts (editor) ----------
+"${PSQL[@]}" >/dev/null <<'SQL'
+SET ROLE dv_editor;
+DO $$ DECLARE s text; r bigint; v bigint; g bigint; n int; BEGIN
+  FOREACH s IN ARRAY ARRAY['conc-lock','conc-edit','conc-insert','conc-pub','conc-rev'] LOOP
+    INSERT INTO content.recipe(slug, dish_id) SELECT s, id FROM content.dish WHERE slug='biryani' RETURNING id INTO r;
+    FOR n IN 1 .. CASE WHEN s = 'conc-pub' THEN 2 ELSE 1 END LOOP
+      INSERT INTO content.recipe_version(recipe_id,version_no,title,yield_servings,active_min,cooking_min,total_min,scale_min,scale_max)
+      VALUES (r, n, s, 4, 10, 10, 20, 1, 1) RETURNING id INTO v;
+      INSERT INTO content.ingredient_group(version_id,position,name) VALUES (v,1,'Main') RETURNING id INTO g;
+      INSERT INTO content.recipe_ingredient(version_id,group_id,position,ingredient_id,quantity_min,unit_code)
+      SELECT v, g, 1, id, 100, 'g' FROM content.ingredient WHERE slug='potato';
+      INSERT INTO content.recipe_step(version_id,position,instruction) VALUES (v,1,'Synthetic step.');
+      INSERT INTO content.recipe_version_claim SELECT v, id, 'characteristic' FROM content.claim WHERE claim_key='C9050';
+    END LOOP;
+  END LOOP;
+END $$;
+-- conc-pub (both versions) and conc-rev reach Editorial reviewed
+SELECT content.lock_version(v.id,1), content.record_verification(v.id,'source_verified','passed',1,'evidence ok'),
+       content.record_verification(v.id,'editorial_reviewed','passed',2,'review',t.ok_checklist())
+  FROM content.recipe_version v JOIN content.recipe r ON r.id=v.recipe_id WHERE r.slug IN ('conc-pub','conc-rev') ORDER BY v.id;
+SQL
+
+V() { val "SELECT t.ver('$1',$2)"; }
+VL=$(V conc-lock 1); VE=$(V conc-edit 1); VI=$(V conc-insert 1); VP1=$(V conc-pub 1); VP2=$(V conc-pub 2); VR=$(V conc-rev 1)
+
+# C1: two sessions lock the same version
+race C1 "SELECT content.lock_version($VL,1)" "SELECT content.lock_version($VL,2)"
+check C1 "double lock: first wins, second waits and is refused" \
+  '[[ $(cat $TMP/C1.a.rc) == 0 && $(cat $TMP/C1.b.rc) != 0 ]] && grep -q "already locked" $TMP/C1.b && [[ $(val "SELECT locked_by FROM content.recipe_version WHERE id=$VL") == 1 ]]'
+
+# C2: A deletes the only step while B tries to lock; B must validate what A committed
+race C2 "DELETE FROM content.recipe_step WHERE version_id=$VE" "SELECT content.lock_version($VE,1)"
+check C2 "edit vs lock: lock waits for the edit, then validation sees it and refuses" \
+  'grep -q "validation problem" $TMP/C2.b && [[ $(val "SELECT locked_at IS NULL FROM content.recipe_version WHERE id=$VE") == t ]]'
+
+# C3: A locks while B inserts a step into the same version
+race C3 "SELECT content.lock_version($VI,1)" "INSERT INTO content.recipe_step(version_id,position,instruction) VALUES ($VI,2,'late edit')"
+check C3 "lock vs insert: the insert waits, then is refused because the version is locked" \
+  'grep -q "locked recipe version" $TMP/C3.b && [[ $(val "SELECT count(*) FROM content.recipe_step WHERE version_id=$VI") == 1 ]]'
+
+# C4: two sessions publish different versions of one recipe
+race C4 "SELECT content.publish_recipe_version($VP1,1,'release v1')" "SELECT content.publish_recipe_version($VP2,2,'release v2')"
+AUD=$(val "SELECT string_agg(action || coalesce(':' || previous_version_id, ''), ',' ORDER BY id) FROM audit.publication_event WHERE entity='recipe' AND entity_id=t.rid('conc-pub')")
+PTR=$(val "SELECT version_id FROM content.recipe_publication WHERE recipe_id=t.rid('conc-pub')")
+check C4 "concurrent publication: serialised; audit shows publish then replace with the right previous version" \
+  '[[ $(cat $TMP/C4.a.rc) == 0 && $(cat $TMP/C4.b.rc) == 0 && "$AUD" == "publish,replace:$VP1" && "$PTR" == "$VP2" ]]'
+
+# C5: A revokes the editorial review while B publishes the same version
+race C5 "SELECT content.record_verification($VR,'editorial_reviewed','revoked',1,'problem found')" "SELECT content.publish_recipe_version($VR,1,'release')"
+NPUB=$(val "SELECT count(*) FROM content.recipe_publication WHERE recipe_id=t.rid('conc-rev')")
+check C5 "revocation vs publication: publication waits, then sees the revocation and is refused" \
+  'grep -q "Editorial reviewed" $TMP/C5.b && [[ "$NPUB" == 0 ]]'
+
+rm -rf "$TMP"
+echo "concurrency: $pass passed, $fail failed"
+[[ $fail -eq 0 ]]

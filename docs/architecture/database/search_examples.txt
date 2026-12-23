@@ -1,0 +1,30 @@
+Search examples, run as dv_web_reader on the synthetic fixtures (PostgreSQL 16.15, database ctype C.UTF-8)
+    q     |  kind   |  slug   | form_slug | match_type | score | is_ambiguous 
+----------+---------+---------+-----------+------------+-------+--------------
+ biriyani | dish    | biryani |           | exact      | 1.000 | f
+ biriyani | variant | ambur   |           | similar    | 0.353 | f
+
+   q   |    kind    |   slug   | form_slug | match_type | score 
+-------+------------+----------+-----------+------------+-------
+ haldi | ingredient | turmeric |           | exact      | 1.000
+
+   q   |    kind    |      slug      | form_slug | match_type | score | is_ambiguous 
+-------+------------+----------------+-----------+------------+-------+--------------
+ धनिया | ingredient | coriander-leaf |           | exact      | 1.000 | t
+ धनिया | ingredient | coriander-seed |           | exact      | 1.000 | t
+
+        q        |  kind   |  slug   | parent_slug | match_type | score 
+-----------------+---------+---------+-------------+------------+-------
+ Kolkata biryani | dish    | biryani |             | similar    | 0.500
+ Kolkata biryani | variant | ambur   | biryani     | similar    | 0.364
+
+       q       |    kind    |        slug        | match_type | score 
+---------------+------------+--------------------+------------+-------
+ seeraga samba | ingredient | seeraga-samba-rice | similar    | 0.722
+
+       q       |    kind    |  slug  | form_slug | match_type | score 
+---------------+------------+--------+-----------+------------+-------
+ ground cassia | ingredient | cassia | ground    | exact      | 1.000
+ ground cassia | ingredient | cassia |           | similar    | 0.500
+ ground cassia | ingredient | cassia | whole     | similar    | 0.350
+
