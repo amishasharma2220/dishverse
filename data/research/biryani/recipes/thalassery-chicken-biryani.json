@@ -1,0 +1,296 @@
+{
+  "$comment": "Dishverse draft written in Phase 2.5 (section 5). Original wording, not tested, not reviewed: it stays at Draft until its evidence is verified, an editor reviews it and it is cooked. Quantities and times are estimates.",
+  "recipe": {
+    "slug": "thalassery-chicken-biryani",
+    "variant": "thalassery",
+    "title": "Thalassery chicken biryani",
+    "yieldServings": 6,
+    "activeMin": 75,
+    "cookingMin": 60,
+    "marinatingMin": 60,
+    "restingMin": 5,
+    "totalMin": 200,
+    "difficulty": "medium",
+    "scaleMin": "0.5",
+    "scaleMax": "2",
+    "scaleNote": "0.5× to 2×. Short-grain rice breaks if stirred in large batches; above 2× cook the rice in two pots.",
+    "foodSafetyNote": "Chicken to 74 °C before layering. Do not leave cooked biryani at room temperature for more than 2 hours: cooked rice can carry Bacillus cereus.",
+    "equipment": [
+      {
+        "equipment": "handi",
+        "note": "two, with lids"
+      },
+      {
+        "equipment": "frying-pan",
+        "note": "small"
+      },
+      {
+        "equipment": "probe-thermometer"
+      }
+    ],
+    "techniques": [
+      "absorption-cooking",
+      "braising",
+      "dum",
+      "layering",
+      "shallow-frying"
+    ],
+    "claims": [
+      {
+        "claim": "C20",
+        "reliance": "characteristic"
+      },
+      {
+        "claim": "C21",
+        "reliance": "characteristic"
+      },
+      {
+        "claim": "C26",
+        "reliance": "characteristic"
+      },
+      {
+        "claim": "C25",
+        "reliance": "optional_feature"
+      }
+    ],
+    "groups": [
+      {
+        "name": "Marinade",
+        "lines": [
+          {
+            "ingredient": "chicken",
+            "form": "bone-in-curry-cut",
+            "qty": "1",
+            "unit": "kg",
+            "detail": "12 pieces, skin off"
+          },
+          {
+            "ingredient": "turmeric",
+            "form": "ground",
+            "qty": "0.5",
+            "unit": "tsp"
+          },
+          {
+            "ingredient": "salt",
+            "qty": "1.5",
+            "unit": "tsp"
+          }
+        ]
+      },
+      {
+        "name": "Masala",
+        "lines": [
+          {
+            "ingredient": "ghee",
+            "qual": "as_needed",
+            "note": "4 tbsp of ghee and coconut oil mixed, in total"
+          },
+          {
+            "ingredient": "coconut-oil",
+            "qual": "as_needed",
+            "note": "4 tbsp of ghee and coconut oil mixed, in total"
+          },
+          {
+            "ingredient": "onion",
+            "form": "fresh",
+            "qty": "450",
+            "unit": "g",
+            "detail": "thinly sliced"
+          },
+          {
+            "ingredient": "green-chilli",
+            "form": "fresh",
+            "qty": "6",
+            "unit": "piece",
+            "detail": "crushed"
+          },
+          {
+            "ingredient": "ginger",
+            "form": "fresh",
+            "qty": "25",
+            "unit": "g",
+            "detail": "crushed"
+          },
+          {
+            "ingredient": "garlic",
+            "form": "fresh",
+            "qty": "20",
+            "unit": "g",
+            "detail": "crushed"
+          },
+          {
+            "ingredient": "tomato",
+            "form": "fresh",
+            "qty": "100",
+            "unit": "g",
+            "detail": "chopped"
+          },
+          {
+            "ingredient": "yoghurt",
+            "form": "plain",
+            "qty": "100",
+            "unit": "g"
+          },
+          {
+            "ingredient": "fennel",
+            "form": "ground",
+            "qty": "1",
+            "unit": "tsp"
+          },
+          {
+            "ingredient": "garam-masala",
+            "form": "blend",
+            "qty": "1",
+            "unit": "tsp"
+          },
+          {
+            "ingredient": "mint",
+            "form": "fresh-leaves",
+            "qty": "20",
+            "unit": "g",
+            "detail": "chopped"
+          },
+          {
+            "ingredient": "coriander-leaf",
+            "form": "fresh-leaves",
+            "qty": "20",
+            "unit": "g",
+            "detail": "chopped"
+          }
+        ]
+      },
+      {
+        "name": "Rice",
+        "lines": [
+          {
+            "ingredient": "jeerakasala-rice",
+            "form": "raw",
+            "qty": "600",
+            "unit": "g",
+            "detail": "rinsed gently, drained 20 min"
+          },
+          {
+            "ingredient": "ghee",
+            "qty": "3",
+            "unit": "tbsp"
+          },
+          {
+            "ingredient": "green-cardamom",
+            "form": "whole",
+            "qty": "4",
+            "unit": "pod"
+          },
+          {
+            "ingredient": "clove",
+            "form": "whole",
+            "qty": "4",
+            "unit": "piece"
+          },
+          {
+            "ingredient": "cinnamon",
+            "form": "stick",
+            "qty": "5",
+            "unit": "cm"
+          },
+          {
+            "ingredient": "water",
+            "qty": "1.05",
+            "unit": "l",
+            "detail": "boiling"
+          },
+          {
+            "ingredient": "lemon-juice",
+            "qty": "1",
+            "unit": "tsp"
+          },
+          {
+            "ingredient": "salt",
+            "qty": "1.5",
+            "unit": "tsp"
+          }
+        ]
+      },
+      {
+        "name": "Garnish",
+        "lines": [
+          {
+            "ingredient": "ghee",
+            "qty": "2",
+            "unit": "tbsp"
+          },
+          {
+            "ingredient": "cashew",
+            "optional": true,
+            "note": "Optional; sources disagree (C25)",
+            "qty": "40",
+            "unit": "g",
+            "detail": "halved"
+          },
+          {
+            "ingredient": "raisin",
+            "form": "golden",
+            "optional": true,
+            "note": "Optional; sources disagree (C25)",
+            "qty": "30",
+            "unit": "g"
+          },
+          {
+            "ingredient": "onion",
+            "form": "fresh",
+            "prep": "fried-crisp",
+            "qty": "60",
+            "unit": "g"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "instruction": "Rub the chicken with turmeric and salt and refrigerate for 1 hour.",
+        "techniques": [],
+        "timerMinutes": 60,
+        "timerLabel": "Chicken in the fridge"
+      },
+      {
+        "instruction": "Fry the onions in the ghee and coconut oil until golden. Add chilli, ginger and garlic, then tomato, and cook until soft. Add the chicken, yoghurt, fennel and garam masala. Cover and cook for about 25 minutes until the chicken is done (74 °C at the bone). Stir in the herbs.",
+        "techniques": [
+          "shallow-frying",
+          "braising"
+        ],
+        "timerMinutes": 25,
+        "timerLabel": "Cook the chicken"
+      },
+      {
+        "instruction": "In another pot, heat 3 tbsp ghee and fry the whole spices for 30 seconds. Add the drained rice and stir gently for 2 minutes. Pour in the boiling water, lemon juice and salt. Cover and cook on low for 12 to 15 minutes until the water is absorbed.",
+        "techniques": [
+          "absorption-cooking"
+        ],
+        "timerMinutes": 15,
+        "timerLabel": "Cook the rice"
+      },
+      {
+        "instruction": "Fry the cashews and raisins in 2 tbsp ghee until the cashews are golden.",
+        "techniques": [
+          "shallow-frying"
+        ]
+      },
+      {
+        "instruction": "Spread the rice over the chicken masala, or layer them in a third pot. Top with cashews, raisins and fried onions. Cover tightly and leave on the lowest heat for 15 minutes.",
+        "techniques": [
+          "layering",
+          "dum"
+        ],
+        "timerMinutes": 15,
+        "timerLabel": "Dum on the lowest heat"
+      },
+      {
+        "instruction": "Rest 5 minutes, then serve.",
+        "techniques": [],
+        "timerMinutes": 5,
+        "timerLabel": "Rest"
+      }
+    ],
+    "researchDietNote": "Not vegetarian. Contains milk. Contains tree nuts (cashew) only when the optional garnish is used. Garam masala: unknown. No wheat seal in this method.",
+    "researchSourcesNote": "S07, S08, S09, S11, S51. Disputed items (cashew, raisin) and single-source items (fennel, charcoal on the lid) keep this recipe at Draft. The garnish is optional so the recipe can be cooked either way."
+  }
+}

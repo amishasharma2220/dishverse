@@ -6,7 +6,7 @@ Dishverse is a planned global recipe platform. Its core idea is to show the regi
 
 ## Current status
 
-Research and architecture are complete; Phase 2.7, the first implementation (a biryani vertical slice), started on 23 December 2026. **There is no application code in this repository yet.** Every phase moves forward only after explicit approval.
+Research and architecture are complete; Phase 2.7, the first implementation (a biryani vertical slice), started on 23 December 2026. The application skeleton is in place (Next.js, Drizzle, tests, CI); no recipe content is published. Every phase moves forward only after explicit approval.
 
 | Phase | Subject | Status |
 |---|---|---|
@@ -20,6 +20,53 @@ Research and architecture are complete; Phase 2.7, the first implementation (a b
 | 2.7 | Biryani vertical slice | In progress, from 23 December 2026 |
 
 See [ROADMAP.md](ROADMAP.md) for the full plan and [the decision log](docs/decisions/decision-log.md) for every recorded decision.
+
+## Development
+
+Requirements: Node.js 22.18 or newer (see `.nvmrc`) and npm.
+
+```sh
+npm ci              # install exactly what package-lock.json records
+npm run dev         # http://localhost:3000
+npm run check       # lint, type check, unit tests
+npm run build       # production build (needs no database)
+npm run test:e2e    # Playwright, desktop and mobile, with accessibility checks
+```
+
+The first time you run the end-to-end tests, install the browser with `npx playwright install chromium`.
+
+Configuration goes in `.env.local`, which is never committed. `.env.example` holds placeholders only; `npm run check:secrets` (also in CI) fails if a real credential is ever committed. To check before every commit:
+`ln -s ../../scripts/check-no-secrets.sh .git/hooks/pre-commit`.
+
+The website reads the database only through `DATABASE_URL_WEB`: the `dv_web` role, which can read the public views and nothing else.
+
+### Database
+
+```sh
+npm run db:generate   # after changing src/db/schema.ts: writes a new migration in drizzle/
+npm run db:migrate    # applies migrations with DATABASE_URL_MIGRATOR (direct connection, dv_migrator)
+npm run db:test       # throwaway PostgreSQL 16: migrations, regression, concurrency and drift checks
+```
+
+`npm run db:test` drops and recreates its database and roles. It refuses to run unless `DISHVERSE_DISPOSABLE_TEST_DB=yes` is set, no application connection string is set, the server is local, the database name looks like `dv_*test*`, and the server holds no other database. The test files also refuse any database without the disposable marker or set to production. To run it on a Mac with Docker and the psql client (`brew install libpq`):
+
+```sh
+docker run --rm -d --name dv-pg16 -p 127.0.0.1:55432:5432 -e POSTGRES_USER=dv -e POSTGRES_PASSWORD=local-only -e POSTGRES_DB=postgres postgres:16
+PGHOST=127.0.0.1 PGPORT=55432 PGUSER=dv PGPASSWORD=local-only DISHVERSE_DISPOSABLE_TEST_DB=yes npm run db:test
+docker stop dv-pg16
+```
+
+### Editorial tools
+
+```sh
+npm run dv -- help                               # every command
+npm run dv -- import data/research/biryani --dry-run
+npm run db:cli-test                              # the command line end to end on a throwaway database
+```
+
+The editorial command line connects only as the `dv_editor_cli` login (`DATABASE_URL_EDITOR`) and every change goes through the database's own rules. See [docs/guides/editorial-tools.md](docs/guides/editorial-tools.md).
+
+How migrations, roles and the deployment environment work: [docs/architecture/database/MIGRATIONS.md](docs/architecture/database/MIGRATIONS.md).
 
 ## Documentation
 

@@ -1,0 +1,241 @@
+{
+  "$comment": "Dishverse draft written in Phase 2.5 (section 5). Original wording, not tested, not reviewed: it stays at Draft until its evidence is verified, an editor reviews it and it is cooked. Quantities and times are estimates.",
+  "recipe": {
+    "slug": "ambur-mutton-biryani",
+    "variant": "ambur",
+    "title": "Ambur mutton biryani",
+    "yieldServings": 6,
+    "activeMin": 60,
+    "cookingMin": 55,
+    "marinatingMin": 60,
+    "restingMin": 10,
+    "totalMin": 185,
+    "difficulty": "medium",
+    "scaleMin": "0.5",
+    "scaleMax": "1.5",
+    "scaleNote": "0.5× to 1.5×. One-pot absorption is sensitive to pot width: a different pot changes evaporation, so the liquid measure must be retested at any new size.",
+    "foodSafetyNote": "Meat must be tender and at least 63 °C at the centre after the rice step. Do not leave cooked biryani at room temperature for more than 2 hours: cooked rice can carry Bacillus cereus.",
+    "equipment": [
+      {
+        "equipment": "handi",
+        "note": "wide, with lid"
+      },
+      {
+        "equipment": "blender",
+        "note": "or a stone grinder"
+      }
+    ],
+    "techniques": [
+      "absorption-cooking",
+      "braising",
+      "dum",
+      "paste-grinding",
+      "tempering"
+    ],
+    "claims": [
+      {
+        "claim": "C28",
+        "reliance": "characteristic"
+      },
+      {
+        "claim": "C29",
+        "reliance": "characteristic"
+      },
+      {
+        "claim": "C32",
+        "reliance": "characteristic"
+      },
+      {
+        "claim": "C33",
+        "reliance": "characteristic"
+      }
+    ],
+    "groups": [
+      {
+        "name": "Chilli paste",
+        "lines": [
+          {
+            "ingredient": "dried-red-chilli",
+            "form": "whole",
+            "qty": "12",
+            "unit": "piece",
+            "detail": "stems removed, soaked in hot water 20 min"
+          },
+          {
+            "ingredient": "ginger",
+            "form": "fresh",
+            "qty": "25",
+            "unit": "g",
+            "detail": "peeled"
+          },
+          {
+            "ingredient": "garlic",
+            "form": "fresh",
+            "qty": "25",
+            "unit": "g",
+            "detail": "peeled"
+          }
+        ]
+      },
+      {
+        "name": "Marinade",
+        "lines": [
+          {
+            "ingredient": "goat-meat",
+            "form": "bone-in-curry-cut",
+            "qty": "1",
+            "unit": "kg",
+            "detail": "small pieces"
+          },
+          {
+            "ingredient": "yoghurt",
+            "form": "plain",
+            "qty": "200",
+            "unit": "g"
+          },
+          {
+            "ingredient": "salt",
+            "qty": "2",
+            "unit": "tsp"
+          }
+        ]
+      },
+      {
+        "name": "Base",
+        "lines": [
+          {
+            "ingredient": "neutral-oil",
+            "qty": "100",
+            "unit": "ml"
+          },
+          {
+            "ingredient": "ghee",
+            "qty": "2",
+            "unit": "tbsp"
+          },
+          {
+            "ingredient": "cinnamon",
+            "form": "stick",
+            "qty": "5",
+            "unit": "cm"
+          },
+          {
+            "ingredient": "clove",
+            "form": "whole",
+            "qty": "4",
+            "unit": "piece"
+          },
+          {
+            "ingredient": "green-cardamom",
+            "form": "whole",
+            "qty": "4",
+            "unit": "pod"
+          },
+          {
+            "ingredient": "indian-bay-leaf",
+            "form": "dried",
+            "qty": "1",
+            "unit": "leaf"
+          },
+          {
+            "ingredient": "onion",
+            "form": "fresh",
+            "qty": "300",
+            "unit": "g",
+            "detail": "sliced"
+          },
+          {
+            "ingredient": "tomato",
+            "form": "fresh",
+            "qty": "200",
+            "unit": "g",
+            "detail": "chopped"
+          },
+          {
+            "ingredient": "mint",
+            "form": "fresh-leaves",
+            "qty": "30",
+            "unit": "g",
+            "detail": "chopped"
+          },
+          {
+            "ingredient": "coriander-leaf",
+            "form": "fresh-leaves",
+            "qty": "30",
+            "unit": "g",
+            "detail": "chopped"
+          }
+        ]
+      },
+      {
+        "name": "Rice",
+        "lines": [
+          {
+            "ingredient": "seeraga-samba-rice",
+            "form": "raw",
+            "qty": "600",
+            "unit": "g",
+            "detail": "rinsed, soaked 20 min, drained"
+          },
+          {
+            "ingredient": "lemon-juice",
+            "qty": "1",
+            "unit": "tbsp"
+          },
+          {
+            "ingredient": "water",
+            "qty": "900",
+            "unit": "ml",
+            "detail": "measured together with the meat liquid (see step 4)"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "instruction": "Grind the soaked chillies with ginger and garlic to a smooth paste. Mix half the paste with the curd and salt, coat the meat and refrigerate for 1 hour.",
+        "techniques": [
+          "paste-grinding"
+        ],
+        "timerMinutes": 60,
+        "timerLabel": "Marinate in the fridge"
+      },
+      {
+        "instruction": "Heat the oil and ghee in a wide heavy pot. Fry the whole spices briefly, then the onions until soft and golden. Add the rest of the chilli paste and cook until the oil separates. Add tomatoes and half the herbs and cook down.",
+        "techniques": [
+          "tempering"
+        ]
+      },
+      {
+        "instruction": "Add the meat with its marinade and 300 ml water. Cover and simmer for about 35 minutes until the meat is about 80% tender.",
+        "techniques": [
+          "braising"
+        ],
+        "timerMinutes": 35,
+        "timerLabel": "Simmer the meat"
+      },
+      {
+        "instruction": "Measure the liquid in the pot by eye against the rice: you want 900 ml in total. Add water to reach it, bring to the boil, add the rice, lemon juice and remaining herbs. Cover and cook on low for about 12 minutes until most of the liquid is gone.",
+        "techniques": [
+          "absorption-cooking"
+        ],
+        "timerMinutes": 12,
+        "timerLabel": "Cook the rice"
+      },
+      {
+        "instruction": "Close the lid tightly (seal with foil if it is loose) and leave on the lowest heat for 8 minutes. Rest 10 minutes.",
+        "techniques": [
+          "dum"
+        ],
+        "timerMinutes": 8,
+        "timerLabel": "Dum on the lowest heat"
+      },
+      {
+        "instruction": "Serve with brinjal curry and onion raita, as the official tourism source describes.",
+        "techniques": []
+      }
+    ],
+    "researchDietNote": "Not vegetarian. Contains milk. No composite blends, no wheat seal.",
+    "researchSourcesNote": "S13, S14, S16, S50, S61. Chilli paste and one-pot method: one source each."
+  }
+}

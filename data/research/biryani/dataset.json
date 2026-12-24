@@ -1,0 +1,6 @@
+{
+  "$comment": "Phase 2.5 biryani research, prepared for import in Phase 2.7. Real research data: nothing is assessed, verified, reviewed or published by importing it.",
+  "name": "Biryani research (Phase 2.5)",
+  "synthetic": false,
+  "files": ["dish.json", "places.json", "sources.json", "ingredients.json", "claims.json", "characteristics.json", "recipes"]
+}

@@ -1,0 +1,48 @@
+{
+  "characteristics": [
+    {
+      "variant": "hyderabadi",
+      "aspect": "rice",
+      "value": "Long-grain rice (synthetic demo)",
+      "typicality": "typical",
+      "claim": "C90001",
+      "ingredient": "basmati-rice"
+    },
+    {
+      "variant": "hyderabadi",
+      "aspect": "method",
+      "value": "Raw meat layered under rice (synthetic demo)",
+      "typicality": "typical",
+      "claim": "C90002"
+    },
+    {
+      "variant": "kolkata",
+      "aspect": "distinctive_addition",
+      "value": "Potato and egg (synthetic demo)",
+      "typicality": "typical",
+      "claim": "C90003"
+    },
+    {
+      "variant": "kolkata",
+      "aspect": "heat_level",
+      "value": "Mild (synthetic demo)",
+      "typicality": "typical",
+      "claim": "C90004"
+    },
+    {
+      "variant": "thalassery",
+      "aspect": "rice",
+      "value": "Short-grain rice (synthetic demo)",
+      "typicality": "typical",
+      "claim": "C90005",
+      "ingredient": "jeerakasala-rice"
+    },
+    {
+      "variant": "thalassery",
+      "aspect": "distinctive_addition",
+      "value": "Sweet garnish (synthetic demo)",
+      "typicality": "disputed",
+      "claim": "C90006"
+    }
+  ]
+}

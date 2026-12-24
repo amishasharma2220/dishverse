@@ -1,0 +1,300 @@
+{
+  "$comment": "Dishverse draft written in Phase 2.5 (section 5). Original wording, not tested, not reviewed: it stays at Draft until its evidence is verified, an editor reviews it and it is cooked. Quantities and times are estimates.",
+  "recipe": {
+    "slug": "lucknowi-mutton-biryani",
+    "variant": "lucknowi",
+    "title": "Lucknowi (Awadhi) mutton biryani",
+    "yieldServings": 6,
+    "activeMin": 90,
+    "cookingMin": 110,
+    "marinatingMin": 60,
+    "restingMin": 10,
+    "totalMin": 270,
+    "difficulty": "hard",
+    "stepsOverlapNote": "marinade overlaps onion frying",
+    "intro": "Fried onions: make 120 g by frying about 500 g of thinly sliced onion in oil until crisp.",
+    "scaleMin": "0.5",
+    "scaleMax": "2",
+    "scaleNote": "0.5× to 2×. The stock step scales easily; the dum step needs a pot wide enough to keep the rice layer under 8 cm deep.",
+    "foodSafetyNote": "Cool any leftover stock quickly and refrigerate within 2 hours. Do not leave cooked biryani at room temperature for more than 2 hours: cooked rice can carry Bacillus cereus.",
+    "equipment": [
+      {
+        "equipment": "handi",
+        "note": "two large pots, one heavy with a lid"
+      },
+      {
+        "equipment": "muslin"
+      },
+      {
+        "equipment": "strainer"
+      },
+      {
+        "equipment": "tawa"
+      }
+    ],
+    "techniques": [
+      "bhunao",
+      "dum",
+      "layering",
+      "par-boiling",
+      "yakhni"
+    ],
+    "claims": [
+      {
+        "claim": "C12",
+        "reliance": "characteristic"
+      },
+      {
+        "claim": "C13",
+        "reliance": "characteristic"
+      }
+    ],
+    "groups": [
+      {
+        "name": "Marinade",
+        "lines": [
+          {
+            "ingredient": "goat-meat",
+            "form": "bone-in-curry-cut",
+            "qty": "1",
+            "unit": "kg",
+            "detail": "5 cm pieces"
+          },
+          {
+            "ingredient": "yoghurt",
+            "form": "plain-whole-milk",
+            "qty": "200",
+            "unit": "g",
+            "detail": "whisked"
+          },
+          {
+            "ingredient": "ginger-garlic-paste",
+            "qty": "30",
+            "unit": "g"
+          },
+          {
+            "ingredient": "salt",
+            "qty": "1.5",
+            "unit": "tsp"
+          }
+        ]
+      },
+      {
+        "name": "Stock (yakhni)",
+        "lines": [
+          {
+            "ingredient": "water",
+            "qty": "2",
+            "unit": "l"
+          }
+        ]
+      },
+      {
+        "name": "Stock",
+        "lines": [
+          {
+            "ingredient": "onion",
+            "form": "fresh",
+            "qty": "150",
+            "unit": "g",
+            "detail": "halved"
+          },
+          {
+            "ingredient": "fennel",
+            "form": "whole",
+            "qty": "1",
+            "unit": "tbsp",
+            "detail": "tied in muslin as a spice bundle (potli)"
+          },
+          {
+            "ingredient": "coriander-seed",
+            "form": "whole",
+            "qty": "1",
+            "unit": "tbsp",
+            "detail": "tied in muslin as a spice bundle (potli)"
+          },
+          {
+            "ingredient": "green-cardamom",
+            "form": "whole",
+            "qty": "6",
+            "unit": "pod",
+            "detail": "tied in muslin as a spice bundle (potli)"
+          },
+          {
+            "ingredient": "clove",
+            "form": "whole",
+            "qty": "6",
+            "unit": "piece",
+            "detail": "tied in muslin as a spice bundle (potli)"
+          },
+          {
+            "ingredient": "black-pepper",
+            "form": "whole",
+            "qty": "1",
+            "unit": "tsp",
+            "detail": "tied in muslin as a spice bundle (potli)"
+          },
+          {
+            "ingredient": "cinnamon",
+            "form": "stick",
+            "qty": "5",
+            "unit": "cm",
+            "detail": "tied in muslin as a spice bundle (potli)"
+          },
+          {
+            "ingredient": "black-cardamom",
+            "form": "whole",
+            "qty": "1",
+            "unit": "pod",
+            "detail": "tied in muslin as a spice bundle (potli)"
+          },
+          {
+            "ingredient": "indian-bay-leaf",
+            "form": "dried",
+            "qty": "2",
+            "unit": "leaf",
+            "detail": "tied in muslin as a spice bundle (potli)"
+          }
+        ]
+      },
+      {
+        "name": "Meat finish",
+        "lines": [
+          {
+            "ingredient": "ghee",
+            "qty": "4",
+            "unit": "tbsp"
+          },
+          {
+            "ingredient": "onion",
+            "form": "fresh",
+            "prep": "fried-crisp",
+            "qty": "80",
+            "unit": "g",
+            "detail": "ground to a paste"
+          },
+          {
+            "ingredient": "green-cardamom",
+            "form": "ground",
+            "qty": "0.5",
+            "unit": "tsp"
+          },
+          {
+            "ingredient": "mace",
+            "form": "ground",
+            "qty": "0.25",
+            "unit": "tsp"
+          }
+        ]
+      },
+      {
+        "name": "Rice",
+        "lines": [
+          {
+            "ingredient": "basmati-rice",
+            "form": "aged-raw",
+            "qty": "600",
+            "unit": "g",
+            "detail": "rinsed, soaked 30 min, drained"
+          }
+        ]
+      },
+      {
+        "name": "Finishing",
+        "lines": [
+          {
+            "ingredient": "saffron",
+            "form": "threads",
+            "qty": "0.25",
+            "unit": "g",
+            "detail": "soaked in 60 ml warm milk"
+          },
+          {
+            "ingredient": "kewra-water",
+            "qty": "1",
+            "unit": "tsp"
+          },
+          {
+            "ingredient": "ghee",
+            "qty": "3",
+            "unit": "tbsp",
+            "detail": "melted"
+          },
+          {
+            "ingredient": "onion",
+            "form": "fresh",
+            "prep": "fried-crisp",
+            "qty": "40",
+            "unit": "g"
+          }
+        ]
+      },
+      {
+        "name": "Seal",
+        "lines": [
+          {
+            "ingredient": "wheat-flour",
+            "role": "not_eaten_contact",
+            "qty": "150",
+            "unit": "g",
+            "detail": "stiff dough"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "instruction": "Marinate the meat for 1 hour in the fridge. Meanwhile fry the onions.",
+        "techniques": [],
+        "timerMinutes": 60,
+        "timerLabel": "Marinate in the fridge"
+      },
+      {
+        "instruction": "Put the meat and marinade, water, halved onion and spice bundle in a large pot. Simmer gently, partly covered, for about 60 minutes until the meat is nearly tender.",
+        "techniques": [
+          "yakhni"
+        ],
+        "timerMinutes": 60,
+        "timerLabel": "Simmer the meat for stock"
+      },
+      {
+        "instruction": "Lift out the meat. Strain the stock and discard the bundle and onion. You need about 1.5 l of stock; top up with water if short.",
+        "techniques": [
+          "yakhni"
+        ]
+      },
+      {
+        "instruction": "Heat 4 tbsp ghee, add the meat, onion paste, cardamom and mace and 200 ml of stock. Cook for 15 minutes until the sauce clings to the meat. Salt to taste.",
+        "techniques": [
+          "bhunao"
+        ],
+        "timerMinutes": 15,
+        "timerLabel": "Cook the meat in ghee"
+      },
+      {
+        "instruction": "Bring the rest of the stock to the boil, add the rice and cook for 7 to 8 minutes until about 70% done. Drain, keeping any stock.",
+        "techniques": [
+          "par-boiling"
+        ],
+        "timerMinutes": 8,
+        "timerLabel": "Cook the rice in stock"
+      },
+      {
+        "instruction": "Layer the meat, then the rice, in a heavy pot. Pour over the saffron milk, kewra and ghee, and add the fried onions.",
+        "techniques": [
+          "layering"
+        ]
+      },
+      {
+        "instruction": "Seal with dough and cook on the lowest heat over a griddle for 25 minutes. Rest 10 minutes before opening.",
+        "techniques": [
+          "dum"
+        ],
+        "timerMinutes": 25,
+        "timerLabel": "Dum on the griddle"
+      }
+    ],
+    "researchDietNote": "Not vegetarian. Contains milk. May contain wheat (seal). No composite blends used, so no unknown status.",
+    "researchSourcesNote": "S25, S33, S36, S43. Identity note: S31, S32."
+  }
+}
