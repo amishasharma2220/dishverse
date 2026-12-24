@@ -56,6 +56,16 @@ PGHOST=127.0.0.1 PGPORT=55432 PGUSER=dv PGPASSWORD=local-only DISHVERSE_DISPOSAB
 docker stop dv-pg16
 ```
 
+### Editorial tools
+
+```sh
+npm run dv -- help                               # every command
+npm run dv -- import data/research/biryani --dry-run
+npm run db:cli-test                              # the command line end to end on a throwaway database
+```
+
+The editorial command line connects only as the `dv_editor_cli` login (`DATABASE_URL_EDITOR`) and every change goes through the database's own rules. See [docs/guides/editorial-tools.md](docs/guides/editorial-tools.md).
+
 How migrations, roles and the deployment environment work: [docs/architecture/database/MIGRATIONS.md](docs/architecture/database/MIGRATIONS.md).
 
 ## Documentation

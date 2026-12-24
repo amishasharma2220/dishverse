@@ -1,0 +1,1230 @@
+{
+  "$comment": "Ingredient dictionary for the six biryani drafts (Phase 2.5 section 6) plus the everyday items the drafts use. Aliases need a native-speaker check before publication. Allergen status comes from ingredient names, not product labels; composite blends and unspecified oils are recorded as incomplete (unknown).",
+  "allergens": [
+    {
+      "code": "milk",
+      "label": "Milk"
+    },
+    {
+      "code": "egg",
+      "label": "Egg"
+    },
+    {
+      "code": "fish",
+      "label": "Fish"
+    },
+    {
+      "code": "shellfish",
+      "label": "Crustacean shellfish"
+    },
+    {
+      "code": "tree_nut",
+      "label": "Tree nuts"
+    },
+    {
+      "code": "peanut",
+      "label": "Peanut"
+    },
+    {
+      "code": "wheat",
+      "label": "Wheat (gluten)"
+    },
+    {
+      "code": "soy",
+      "label": "Soy"
+    },
+    {
+      "code": "sesame",
+      "label": "Sesame"
+    }
+  ],
+  "formAllergens": [
+    {
+      "ingredient": "neutral-oil",
+      "form": "groundnut",
+      "allergen": "peanut",
+      "status": "contains",
+      "basis": "groundnut is peanut"
+    }
+  ],
+  "ingredients": [
+    {
+      "slug": "basmati-rice",
+      "name": "Basmati rice",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": [
+        {
+          "slug": "aged-raw",
+          "label": "aged, raw"
+        }
+      ],
+      "aliases": [
+        {
+          "alias": "बासमती चावल",
+          "language": "hi",
+          "script": "Deva",
+          "ambiguityNote": null
+        },
+        {
+          "alias": "basmati chawal",
+          "language": "hi-Latn",
+          "script": "Latn",
+          "ambiguityNote": null
+        }
+      ]
+    },
+    {
+      "slug": "jeerakasala-rice",
+      "name": "Jeerakasala (kaima) rice",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": [
+        {
+          "slug": "raw",
+          "label": "raw"
+        }
+      ],
+      "aliases": [
+        {
+          "alias": "kaima rice",
+          "language": "en",
+          "script": "Latn",
+          "ambiguityNote": null
+        },
+        {
+          "alias": "jeerakasala",
+          "language": "en",
+          "script": "Latn",
+          "ambiguityNote": null
+        },
+        {
+          "alias": "ജീരകശാല",
+          "language": "ml",
+          "script": "Mlym",
+          "ambiguityNote": null
+        },
+        {
+          "alias": "കൈമ",
+          "language": "ml",
+          "script": "Mlym",
+          "ambiguityNote": null
+        }
+      ]
+    },
+    {
+      "slug": "seeraga-samba-rice",
+      "name": "Seeraga samba rice",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": [
+        {
+          "slug": "raw",
+          "label": "raw"
+        }
+      ],
+      "aliases": [
+        {
+          "alias": "jeera samba",
+          "language": "en",
+          "script": "Latn",
+          "ambiguityNote": null
+        },
+        {
+          "alias": "சீரக சம்பா",
+          "language": "ta",
+          "script": "Taml",
+          "ambiguityNote": null
+        }
+      ]
+    },
+    {
+      "slug": "green-cardamom",
+      "name": "Green cardamom",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": [
+        {
+          "slug": "whole",
+          "label": "whole pod"
+        },
+        {
+          "slug": "ground",
+          "label": "ground"
+        }
+      ],
+      "aliases": [
+        {
+          "alias": "हरी इलायची",
+          "language": "hi",
+          "script": "Deva",
+          "ambiguityNote": null
+        },
+        {
+          "alias": "hari elaichi",
+          "language": "hi-Latn",
+          "script": "Latn",
+          "ambiguityNote": null
+        }
+      ]
+    },
+    {
+      "slug": "black-cardamom",
+      "name": "Black cardamom",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": [
+        {
+          "slug": "whole",
+          "label": "whole pod"
+        }
+      ],
+      "aliases": [
+        {
+          "alias": "बड़ी इलायची",
+          "language": "hi",
+          "script": "Deva",
+          "ambiguityNote": null
+        },
+        {
+          "alias": "badi elaichi",
+          "language": "hi-Latn",
+          "script": "Latn",
+          "ambiguityNote": null
+        }
+      ]
+    },
+    {
+      "slug": "clove",
+      "name": "Clove",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": [
+        {
+          "slug": "whole",
+          "label": "whole"
+        }
+      ],
+      "aliases": [
+        {
+          "alias": "लौंग",
+          "language": "hi",
+          "script": "Deva",
+          "ambiguityNote": null
+        },
+        {
+          "alias": "laung",
+          "language": "hi-Latn",
+          "script": "Latn",
+          "ambiguityNote": null
+        }
+      ]
+    },
+    {
+      "slug": "cinnamon",
+      "name": "Cinnamon",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": [
+        {
+          "slug": "stick",
+          "label": "stick"
+        }
+      ],
+      "aliases": [
+        {
+          "alias": "दालचीनी",
+          "language": "hi",
+          "script": "Deva",
+          "ambiguityNote": "In India usually means cassia; the form and botany decide"
+        },
+        {
+          "alias": "dalchini",
+          "language": "hi-Latn",
+          "script": "Latn",
+          "ambiguityNote": "In India usually means cassia; the form and botany decide"
+        }
+      ]
+    },
+    {
+      "slug": "cassia",
+      "name": "Cassia",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": [
+        {
+          "slug": "bark",
+          "label": "bark"
+        }
+      ],
+      "aliases": [
+        {
+          "alias": "दालचीनी",
+          "language": "hi",
+          "script": "Deva",
+          "ambiguityNote": "In India usually means cassia; the form and botany decide"
+        },
+        {
+          "alias": "dalchini",
+          "language": "hi-Latn",
+          "script": "Latn",
+          "ambiguityNote": "In India usually means cassia; the form and botany decide"
+        }
+      ]
+    },
+    {
+      "slug": "indian-bay-leaf",
+      "name": "Indian bay leaf",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": [
+        {
+          "slug": "dried",
+          "label": "dried leaf"
+        }
+      ],
+      "aliases": [
+        {
+          "alias": "तेजपत्ता",
+          "language": "hi",
+          "script": "Deva",
+          "ambiguityNote": null
+        },
+        {
+          "alias": "tejpatta",
+          "language": "hi-Latn",
+          "script": "Latn",
+          "ambiguityNote": null
+        },
+        {
+          "alias": "tej patta",
+          "language": "en",
+          "script": "Latn",
+          "ambiguityNote": "Not bay laurel"
+        }
+      ]
+    },
+    {
+      "slug": "shahi-jeera",
+      "name": "Shahi jeera",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": [
+        {
+          "slug": "whole",
+          "label": "whole seed"
+        }
+      ],
+      "aliases": [
+        {
+          "alias": "शाही जीरा",
+          "language": "hi",
+          "script": "Deva",
+          "ambiguityNote": null
+        },
+        {
+          "alias": "shahi jeera",
+          "language": "hi-Latn",
+          "script": "Latn",
+          "ambiguityNote": null
+        },
+        {
+          "alias": "black cumin",
+          "language": "en",
+          "script": "Latn",
+          "ambiguityNote": "Also used for nigella (kalonji), a different spice"
+        }
+      ]
+    },
+    {
+      "slug": "cumin",
+      "name": "Cumin",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": [
+        {
+          "slug": "ground",
+          "label": "ground"
+        }
+      ],
+      "aliases": [
+        {
+          "alias": "जीरा",
+          "language": "hi",
+          "script": "Deva",
+          "ambiguityNote": null
+        },
+        {
+          "alias": "jeera",
+          "language": "hi-Latn",
+          "script": "Latn",
+          "ambiguityNote": null
+        }
+      ]
+    },
+    {
+      "slug": "fennel",
+      "name": "Fennel seed",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": [
+        {
+          "slug": "whole",
+          "label": "whole"
+        },
+        {
+          "slug": "ground",
+          "label": "ground"
+        }
+      ],
+      "aliases": [
+        {
+          "alias": "सौंफ",
+          "language": "hi",
+          "script": "Deva",
+          "ambiguityNote": null
+        },
+        {
+          "alias": "saunf",
+          "language": "hi-Latn",
+          "script": "Latn",
+          "ambiguityNote": null
+        }
+      ]
+    },
+    {
+      "slug": "coriander-seed",
+      "name": "Coriander seed",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": [
+        {
+          "slug": "whole",
+          "label": "whole"
+        },
+        {
+          "slug": "ground",
+          "label": "ground"
+        }
+      ],
+      "aliases": [
+        {
+          "alias": "धनिया",
+          "language": "hi",
+          "script": "Deva",
+          "ambiguityNote": "Means the leaf or the seed; the form decides"
+        },
+        {
+          "alias": "dhaniya",
+          "language": "hi-Latn",
+          "script": "Latn",
+          "ambiguityNote": "Means the leaf or the seed; the form decides"
+        }
+      ]
+    },
+    {
+      "slug": "mace",
+      "name": "Mace",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": [
+        {
+          "slug": "ground",
+          "label": "ground"
+        }
+      ],
+      "aliases": [
+        {
+          "alias": "जावित्री",
+          "language": "hi",
+          "script": "Deva",
+          "ambiguityNote": null
+        },
+        {
+          "alias": "javitri",
+          "language": "hi-Latn",
+          "script": "Latn",
+          "ambiguityNote": null
+        }
+      ]
+    },
+    {
+      "slug": "nutmeg",
+      "name": "Nutmeg",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": [
+        {
+          "slug": "ground",
+          "label": "ground"
+        }
+      ],
+      "aliases": [
+        {
+          "alias": "जायफल",
+          "language": "hi",
+          "script": "Deva",
+          "ambiguityNote": null
+        },
+        {
+          "alias": "jaiphal",
+          "language": "hi-Latn",
+          "script": "Latn",
+          "ambiguityNote": null
+        }
+      ]
+    },
+    {
+      "slug": "black-pepper",
+      "name": "Black pepper",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": [
+        {
+          "slug": "whole",
+          "label": "whole peppercorns"
+        }
+      ],
+      "aliases": [
+        {
+          "alias": "काली मिर्च",
+          "language": "hi",
+          "script": "Deva",
+          "ambiguityNote": null
+        },
+        {
+          "alias": "kali mirch",
+          "language": "hi-Latn",
+          "script": "Latn",
+          "ambiguityNote": null
+        }
+      ]
+    },
+    {
+      "slug": "white-pepper",
+      "name": "White pepper",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": [
+        {
+          "slug": "ground",
+          "label": "ground"
+        }
+      ]
+    },
+    {
+      "slug": "saffron",
+      "name": "Saffron",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": [
+        {
+          "slug": "threads",
+          "label": "threads"
+        }
+      ],
+      "aliases": [
+        {
+          "alias": "केसर",
+          "language": "hi",
+          "script": "Deva",
+          "ambiguityNote": null
+        },
+        {
+          "alias": "kesar",
+          "language": "hi-Latn",
+          "script": "Latn",
+          "ambiguityNote": null
+        }
+      ]
+    },
+    {
+      "slug": "dried-red-chilli",
+      "name": "Dried red chilli",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": [
+        {
+          "slug": "whole",
+          "label": "whole"
+        },
+        {
+          "slug": "powder",
+          "label": "powder"
+        }
+      ],
+      "aliases": [
+        {
+          "alias": "साबुत लाल मिर्च",
+          "language": "hi",
+          "script": "Deva",
+          "ambiguityNote": null
+        },
+        {
+          "alias": "sabut lal mirch",
+          "language": "hi-Latn",
+          "script": "Latn",
+          "ambiguityNote": null
+        }
+      ]
+    },
+    {
+      "slug": "kashmiri-chilli",
+      "name": "Kashmiri red chilli",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": [
+        {
+          "slug": "powder",
+          "label": "powder"
+        }
+      ],
+      "note": "A milder cultivar related to dried red chilli"
+    },
+    {
+      "slug": "turmeric",
+      "name": "Turmeric",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": [
+        {
+          "slug": "ground",
+          "label": "ground"
+        }
+      ],
+      "aliases": [
+        {
+          "alias": "हल्दी",
+          "language": "hi",
+          "script": "Deva",
+          "ambiguityNote": null
+        },
+        {
+          "alias": "haldi",
+          "language": "hi-Latn",
+          "script": "Latn",
+          "ambiguityNote": null
+        }
+      ]
+    },
+    {
+      "slug": "garam-masala",
+      "name": "Garam masala",
+      "kind": "composite",
+      "animalOrigin": "none",
+      "allergenProfile": "incomplete",
+      "forms": [
+        {
+          "slug": "blend",
+          "label": "blend"
+        }
+      ],
+      "note": "Composite with no fixed recipe: allergen status unknown unless the blend is declared"
+    },
+    {
+      "slug": "kewra-water",
+      "name": "Kewra water",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": [],
+      "aliases": [
+        {
+          "alias": "केवड़ा जल",
+          "language": "hi",
+          "script": "Deva",
+          "ambiguityNote": null
+        },
+        {
+          "alias": "kewda jal",
+          "language": "hi-Latn",
+          "script": "Latn",
+          "ambiguityNote": null
+        }
+      ],
+      "note": "No major allergens known; confirm per product"
+    },
+    {
+      "slug": "rose-water",
+      "name": "Rose water",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": [],
+      "aliases": [
+        {
+          "alias": "गुलाब जल",
+          "language": "hi",
+          "script": "Deva",
+          "ambiguityNote": null
+        },
+        {
+          "alias": "gulab jal",
+          "language": "hi-Latn",
+          "script": "Latn",
+          "ambiguityNote": null
+        }
+      ],
+      "note": "No major allergens known; confirm per product"
+    },
+    {
+      "slug": "mitha-attar",
+      "name": "Mitha attar",
+      "kind": "composite",
+      "animalOrigin": "none",
+      "allergenProfile": "incomplete",
+      "forms": [
+        {
+          "slug": "food-grade",
+          "label": "food grade"
+        }
+      ],
+      "note": "Composite perfume concentrate; composition varies by maker, so allergen status is unknown"
+    },
+    {
+      "slug": "goat-meat",
+      "name": "Goat meat",
+      "kind": "single",
+      "animalOrigin": "meat",
+      "allergenProfile": "complete",
+      "forms": [
+        {
+          "slug": "bone-in-curry-cut",
+          "label": "bone-in curry cut"
+        }
+      ],
+      "aliases": [
+        {
+          "alias": "बकरे का मांस",
+          "language": "hi",
+          "script": "Deva",
+          "ambiguityNote": null
+        },
+        {
+          "alias": "bakre ka maans",
+          "language": "hi-Latn",
+          "script": "Latn",
+          "ambiguityNote": null
+        },
+        {
+          "alias": "mutton",
+          "language": "en",
+          "script": "Latn",
+          "ambiguityNote": "Means goat in India and sheep in the UK and elsewhere"
+        },
+        {
+          "alias": "मटन",
+          "language": "hi",
+          "script": "Deva",
+          "ambiguityNote": "Colloquial: goat meat in India"
+        }
+      ]
+    },
+    {
+      "slug": "lamb",
+      "name": "Lamb",
+      "kind": "single",
+      "animalOrigin": "meat",
+      "allergenProfile": "complete",
+      "forms": [
+        {
+          "slug": "bone-in-curry-cut",
+          "label": "bone-in curry cut"
+        }
+      ],
+      "aliases": [
+        {
+          "alias": "भेड़ का मांस",
+          "language": "hi",
+          "script": "Deva",
+          "ambiguityNote": null
+        },
+        {
+          "alias": "bhed ka maans",
+          "language": "hi-Latn",
+          "script": "Latn",
+          "ambiguityNote": null
+        }
+      ]
+    },
+    {
+      "slug": "chicken",
+      "name": "Chicken",
+      "kind": "single",
+      "animalOrigin": "meat",
+      "allergenProfile": "complete",
+      "forms": [
+        {
+          "slug": "bone-in-curry-cut",
+          "label": "bone-in curry cut"
+        }
+      ],
+      "aliases": [
+        {
+          "alias": "चिकन",
+          "language": "hi",
+          "script": "Deva",
+          "ambiguityNote": null
+        },
+        {
+          "alias": "murgh",
+          "language": "hi-Latn",
+          "script": "Latn",
+          "ambiguityNote": null
+        }
+      ]
+    },
+    {
+      "slug": "egg",
+      "name": "Hen egg",
+      "kind": "single",
+      "animalOrigin": "egg",
+      "allergenProfile": "complete",
+      "forms": [
+        {
+          "slug": "large",
+          "label": "large"
+        }
+      ],
+      "allergens": [
+        {
+          "allergen": "egg",
+          "status": "contains",
+          "basis": "egg"
+        }
+      ],
+      "aliases": [
+        {
+          "alias": "अंडा",
+          "language": "hi",
+          "script": "Deva",
+          "ambiguityNote": null
+        },
+        {
+          "alias": "anda",
+          "language": "hi-Latn",
+          "script": "Latn",
+          "ambiguityNote": null
+        }
+      ]
+    },
+    {
+      "slug": "ghee",
+      "name": "Ghee",
+      "kind": "single",
+      "animalOrigin": "dairy",
+      "allergenProfile": "complete",
+      "forms": [],
+      "allergens": [
+        {
+          "allergen": "milk",
+          "status": "contains",
+          "basis": "clarified butter"
+        }
+      ],
+      "aliases": [
+        {
+          "alias": "घी",
+          "language": "hi",
+          "script": "Deva",
+          "ambiguityNote": null
+        },
+        {
+          "alias": "ghee",
+          "language": "hi-Latn",
+          "script": "Latn",
+          "ambiguityNote": null
+        }
+      ],
+      "note": "Vanaspati is a different ingredient, never an alias"
+    },
+    {
+      "slug": "neutral-oil",
+      "name": "Neutral oil",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "incomplete",
+      "forms": [
+        {
+          "slug": "sunflower",
+          "label": "sunflower"
+        },
+        {
+          "slug": "groundnut",
+          "label": "groundnut"
+        },
+        {
+          "slug": "rice-bran",
+          "label": "rice bran"
+        }
+      ],
+      "note": "Unspecified oil may be groundnut oil: allergen status unknown until the form is known"
+    },
+    {
+      "slug": "coconut-oil",
+      "name": "Coconut oil",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "incomplete",
+      "forms": [],
+      "note": "Coconut allergen status differs by jurisdiction; mark per region"
+    },
+    {
+      "slug": "yoghurt",
+      "name": "Yoghurt",
+      "kind": "single",
+      "animalOrigin": "dairy",
+      "allergenProfile": "complete",
+      "forms": [
+        {
+          "slug": "plain-whole-milk",
+          "label": "plain, whole milk"
+        },
+        {
+          "slug": "plain",
+          "label": "plain"
+        }
+      ],
+      "allergens": [
+        {
+          "allergen": "milk",
+          "status": "contains",
+          "basis": "dairy product"
+        }
+      ],
+      "aliases": [
+        {
+          "alias": "दही",
+          "language": "hi",
+          "script": "Deva",
+          "ambiguityNote": null
+        },
+        {
+          "alias": "dahi",
+          "language": "hi-Latn",
+          "script": "Latn",
+          "ambiguityNote": null
+        },
+        {
+          "alias": "curd",
+          "language": "en-IN",
+          "script": "Latn",
+          "ambiguityNote": "In Indian English means yoghurt; in British English it can mean cheese curds"
+        }
+      ]
+    },
+    {
+      "slug": "milk",
+      "name": "Milk",
+      "kind": "single",
+      "animalOrigin": "dairy",
+      "allergenProfile": "complete",
+      "forms": [
+        {
+          "slug": "whole",
+          "label": "whole"
+        }
+      ],
+      "allergens": [
+        {
+          "allergen": "milk",
+          "status": "contains",
+          "basis": "milk"
+        }
+      ],
+      "aliases": [
+        {
+          "alias": "दूध",
+          "language": "hi",
+          "script": "Deva",
+          "ambiguityNote": null
+        },
+        {
+          "alias": "doodh",
+          "language": "hi-Latn",
+          "script": "Latn",
+          "ambiguityNote": null
+        }
+      ]
+    },
+    {
+      "slug": "onion",
+      "name": "Onion",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": [
+        {
+          "slug": "fresh",
+          "label": "fresh"
+        }
+      ]
+    },
+    {
+      "slug": "potato",
+      "name": "Potato",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": [
+        {
+          "slug": "waxy",
+          "label": "waxy"
+        }
+      ]
+    },
+    {
+      "slug": "tomato",
+      "name": "Tomato",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": [
+        {
+          "slug": "fresh",
+          "label": "fresh"
+        }
+      ]
+    },
+    {
+      "slug": "green-chilli",
+      "name": "Green chilli",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": [
+        {
+          "slug": "fresh",
+          "label": "fresh"
+        }
+      ]
+    },
+    {
+      "slug": "ginger",
+      "name": "Ginger",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": [
+        {
+          "slug": "fresh",
+          "label": "fresh"
+        },
+        {
+          "slug": "paste",
+          "label": "paste"
+        }
+      ]
+    },
+    {
+      "slug": "garlic",
+      "name": "Garlic",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": [
+        {
+          "slug": "fresh",
+          "label": "fresh"
+        },
+        {
+          "slug": "paste",
+          "label": "paste"
+        }
+      ]
+    },
+    {
+      "slug": "ginger-garlic-paste",
+      "name": "Ginger-garlic paste",
+      "kind": "composite",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": [],
+      "components": [
+        "ginger",
+        "garlic"
+      ],
+      "compositionDeclared": true
+    },
+    {
+      "slug": "mint",
+      "name": "Mint",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": [
+        {
+          "slug": "fresh-leaves",
+          "label": "fresh leaves"
+        }
+      ]
+    },
+    {
+      "slug": "coriander-leaf",
+      "name": "Coriander leaves",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": [
+        {
+          "slug": "fresh-leaves",
+          "label": "fresh leaves"
+        }
+      ],
+      "aliases": [
+        {
+          "alias": "धनिया",
+          "language": "hi",
+          "script": "Deva",
+          "ambiguityNote": "Means the leaf or the seed; the form decides"
+        },
+        {
+          "alias": "dhaniya",
+          "language": "hi-Latn",
+          "script": "Latn",
+          "ambiguityNote": "Means the leaf or the seed; the form decides"
+        }
+      ]
+    },
+    {
+      "slug": "lemon-juice",
+      "name": "Lemon juice",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": []
+    },
+    {
+      "slug": "salt",
+      "name": "Salt",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": []
+    },
+    {
+      "slug": "water",
+      "name": "Water",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": []
+    },
+    {
+      "slug": "sugar",
+      "name": "Sugar",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": []
+    },
+    {
+      "slug": "wheat-flour",
+      "name": "Wheat flour",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": [],
+      "allergens": [
+        {
+          "allergen": "wheat",
+          "status": "contains",
+          "basis": "wheat"
+        }
+      ]
+    },
+    {
+      "slug": "cashew",
+      "name": "Cashew nuts",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": [],
+      "allergens": [
+        {
+          "allergen": "tree_nut",
+          "status": "contains",
+          "basis": "cashew is a tree nut"
+        }
+      ]
+    },
+    {
+      "slug": "raisin",
+      "name": "Raisins",
+      "kind": "single",
+      "animalOrigin": "none",
+      "allergenProfile": "complete",
+      "forms": [
+        {
+          "slug": "golden",
+          "label": "golden"
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "a": "jeerakasala-rice",
+      "b": "seeraga-samba-rice",
+      "relation": "related",
+      "note": "Both short-grain aromatic rices; never an exact match"
+    },
+    {
+      "a": "cinnamon",
+      "b": "cassia",
+      "relation": "related",
+      "note": "dalchini is used for both in India"
+    },
+    {
+      "a": "mace",
+      "b": "nutmeg",
+      "relation": "related",
+      "note": "From the same fruit"
+    },
+    {
+      "a": "green-cardamom",
+      "b": "black-cardamom",
+      "relation": "commonly_confused",
+      "note": "Different plants"
+    },
+    {
+      "a": "goat-meat",
+      "b": "lamb",
+      "relation": "related",
+      "note": "Related in recipes, not exact"
+    },
+    {
+      "a": "black-pepper",
+      "b": "white-pepper",
+      "relation": "related",
+      "note": "Same plant, processed differently"
+    },
+    {
+      "a": "dried-red-chilli",
+      "b": "kashmiri-chilli",
+      "relation": "related",
+      "note": "Kashmiri is a milder cultivar"
+    }
+  ]
+}

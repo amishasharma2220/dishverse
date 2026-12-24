@@ -1,0 +1,183 @@
+{
+  "$comment": "Shared vocabulary used by every dish: units, licences, preparation states, techniques and equipment. Allergens live with the ingredient dictionary.",
+  "units": [
+    {
+      "code": "g",
+      "label": "gram",
+      "dimension": "mass",
+      "toBase": 1
+    },
+    {
+      "code": "kg",
+      "label": "kilogram",
+      "dimension": "mass",
+      "toBase": 1000
+    },
+    {
+      "code": "ml",
+      "label": "millilitre",
+      "dimension": "volume",
+      "toBase": 1
+    },
+    {
+      "code": "l",
+      "label": "litre",
+      "dimension": "volume",
+      "toBase": 1000
+    },
+    {
+      "code": "tsp",
+      "label": "teaspoon",
+      "dimension": "volume",
+      "toBase": 5
+    },
+    {
+      "code": "tbsp",
+      "label": "tablespoon",
+      "dimension": "volume",
+      "toBase": 15
+    },
+    {
+      "code": "piece",
+      "label": "piece",
+      "dimension": "count"
+    },
+    {
+      "code": "pod",
+      "label": "pod",
+      "dimension": "count"
+    },
+    {
+      "code": "leaf",
+      "label": "leaf",
+      "dimension": "count"
+    },
+    {
+      "code": "cm",
+      "label": "centimetre",
+      "dimension": "length"
+    },
+    {
+      "code": "drop",
+      "label": "drop",
+      "dimension": "drops"
+    }
+  ],
+  "licences": [
+    {
+      "code": "ALL-RIGHTS-RESERVED",
+      "label": "All rights reserved",
+      "allowsCommercial": false,
+      "requiresAttribution": true,
+      "allowsDerivatives": false,
+      "shareAlike": false
+    },
+    {
+      "code": "CC-BY-SA-4.0",
+      "label": "Creative Commons Attribution-ShareAlike 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "allowsCommercial": true,
+      "requiresAttribution": true,
+      "allowsDerivatives": true,
+      "shareAlike": true
+    }
+  ],
+  "preparationStates": [
+    {
+      "slug": "fried-crisp",
+      "label": "fried crisp (birista)"
+    }
+  ],
+  "techniques": [
+    {
+      "slug": "deep-frying",
+      "label": "deep frying"
+    },
+    {
+      "slug": "shallow-frying",
+      "label": "shallow frying"
+    },
+    {
+      "slug": "marinating",
+      "label": "marinating"
+    },
+    {
+      "slug": "par-boiling",
+      "label": "par-boiling"
+    },
+    {
+      "slug": "layering",
+      "label": "layering"
+    },
+    {
+      "slug": "dum",
+      "label": "dum (sealed slow cooking)"
+    },
+    {
+      "slug": "yakhni",
+      "label": "yakhni (stock making)"
+    },
+    {
+      "slug": "bhunao",
+      "label": "bhunao (finishing meat in fat)"
+    },
+    {
+      "slug": "braising",
+      "label": "braising"
+    },
+    {
+      "slug": "absorption-cooking",
+      "label": "absorption cooking"
+    },
+    {
+      "slug": "paste-grinding",
+      "label": "paste grinding"
+    },
+    {
+      "slug": "tempering",
+      "label": "tempering"
+    }
+  ],
+  "equipment": [
+    {
+      "slug": "handi",
+      "label": "heavy pot (handi)"
+    },
+    {
+      "slug": "tawa",
+      "label": "flat griddle (tawa)"
+    },
+    {
+      "slug": "large-pan",
+      "label": "large pan"
+    },
+    {
+      "slug": "colander",
+      "label": "colander"
+    },
+    {
+      "slug": "probe-thermometer",
+      "label": "probe thermometer"
+    },
+    {
+      "slug": "muslin",
+      "label": "muslin"
+    },
+    {
+      "slug": "strainer",
+      "label": "strainer"
+    },
+    {
+      "slug": "frying-pan",
+      "label": "frying pan"
+    },
+    {
+      "slug": "saucepan",
+      "label": "saucepan"
+    },
+    {
+      "slug": "blender",
+      "label": "blender"
+    }
+  ]
+}

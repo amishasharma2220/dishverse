@@ -36,7 +36,7 @@ Migration files are never edited once they are committed: a change is a new migr
 | Login role | Member of | Used by | Connection |
 |---|---|---|---|
 | `dv_migrator` | `dv_owner` (and acts as it, so every object is owned by `dv_owner`) | `npm run db:migrate`, CI | direct, never pooled; never in the web app |
-| `dv_editor_cli` | `dv_editor` | the editorial command-line tools (Milestone 5) | direct |
+| `dv_editor_cli` | `dv_editor` | the editorial command line (`npm run dv`, `DATABASE_URL_EDITOR`) | direct |
 | `dv_web` | `dv_web_reader` | the website (`DATABASE_URL_WEB`) | pooled |
 
 The administrator sets each password with psql's `\password` command. Passwords never appear in

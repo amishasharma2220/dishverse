@@ -78,3 +78,6 @@ jobs:
       # builds the database through the real migrations, then fails on any migration error, failed
       # assertion, unauthorized access, lost race or drift between src/db/schema.ts, drizzle/ and the catalog
       - run: npm run db:test
+      # the editorial command line end to end on a second throwaway database: role restrictions,
+      # imports, the research staying at Draft, the synthetic demo and the production refusals
+      - run: npm run db:cli-test

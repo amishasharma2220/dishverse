@@ -19,7 +19,9 @@
     "check:secrets": "bash scripts/check-no-secrets.sh",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "db:test": "bash scripts/db/test.sh"
+    "db:test": "bash scripts/db/test.sh",
+    "dv": "node --env-file-if-exists=.env.local --disable-warning=ExperimentalWarning src/cli/main.mts",
+    "db:cli-test": "bash scripts/db/cli-test.sh"
   },
   "dependencies": {
     "drizzle-orm": "0.45.4",
