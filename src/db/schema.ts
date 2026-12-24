@@ -231,6 +231,8 @@ export const source = content.table("source", {
   restrictedReason: text("restricted_reason"),
   replacedBy: ref("replaced_by").references((): AnyPgColumn => source.id),
   note: text("note"),
+  // invented for development and tests; never usable by real content (set at creation, then fixed)
+  isSynthetic: boolean("is_synthetic").notNull().default(false),
   createdAt: created(),
 }, (t) => [
   check("source_key_ok", sql`${t.sourceKey} ~ '^S[0-9]{2,5}$'`),
@@ -323,6 +325,7 @@ export const claim = content.table("claim", {
   publicReviewedBy: ref("public_reviewed_by").references(() => editor.id),
   publicReviewedAt: tstz("public_reviewed_at"),
   publicReviewNote: text("public_review_note"),
+  isSynthetic: boolean("is_synthetic").notNull().default(false),
   createdAt: created(),
 }, (t) => [
   check("claim_key_ok", sql`${t.claimKey} ~ '^C[0-9]{2,6}$'`),
@@ -541,6 +544,7 @@ export const recipe = content.table("recipe", {
   slug: text("slug").notNull().unique(),
   dishId: ref("dish_id").notNull().references(() => dish.id, { onDelete: "restrict" }),
   variantId: ref("variant_id"),
+  isSynthetic: boolean("is_synthetic").notNull().default(false),
   createdAt: created(),
 }, (t) => [
   slugCheck("recipe"),
@@ -671,6 +675,21 @@ export const recipeVersionClaim = content.table("recipe_version_claim", {
 ]);
 
 // ======================================================================
+// Deployment environment (one row, written only by the database owner)
+// ======================================================================
+// Synthetic content may be published only where this says development or test. With no row the
+// database counts as production. Once production, it cannot be changed back (custom migration).
+export const deploymentEnvironment = content.table("deployment_environment", {
+  singleton: boolean("singleton").primaryKey().default(true),
+  environment: text("environment").notNull(),
+  setAt: tstz("set_at").notNull().defaultNow(),
+  note: text("note"),
+}, (t) => [
+  check("deployment_environment_singleton", sql`${t.singleton}`),
+  check("deployment_environment_ok", inList("environment", ["development", "test", "production"])),
+]);
+
+// ======================================================================
 // Verification, cultural review, media, publication, audit
 // ======================================================================
 export const verificationEvent = content.table("verification_event", {
@@ -678,8 +697,9 @@ export const verificationEvent = content.table("verification_event", {
   versionId: ref("version_id").notNull().references(() => recipeVersion.id, { onDelete: "restrict" }),
   step: text("step").notNull(),
   outcome: text("outcome").notNull(),
-  performedBy: ref("performed_by").notNull().references(() => editor.id),
+  performedBy: ref("performed_by").references(() => editor.id),
   performedAt: tstz("performed_at").notNull().defaultNow(),
+  isAutomatic: boolean("is_automatic").notNull().default(false),
   isSelfReview: boolean("is_self_review").notNull().default(false),
   checklist: jsonb("checklist"),
   kitchenLog: jsonb("kitchen_log"),
@@ -693,6 +713,8 @@ export const verificationEvent = content.table("verification_event", {
   check("verification_event_checklist_complete",
     sql`${t.step} <> 'editorial_reviewed' OR ${t.outcome} <> 'passed' OR content.checklist_complete(${t.checklist})`),
   check("verification_event_note_ok", sql`length(btrim(${t.note})) >= 5`),
+  // an editor records every event except the automatic revocation that follows an evidence change
+  check("verification_event_actor_ok", sql`CASE WHEN ${t.isAutomatic} THEN ${t.performedBy} IS NULL AND ${t.outcome} = 'revoked' ELSE ${t.performedBy} IS NOT NULL END`),
   index("verification_event_version_idx").on(t.versionId, t.step, t.performedAt.desc().nullsFirst()),
 ]);
 
@@ -778,9 +800,11 @@ export const publicationEvent = audit.table("publication_event", {
   versionId: ref("version_id"),
   previousVersionId: ref("previous_version_id"),
   reason: text("reason").notNull(),
-  performedBy: ref("performed_by").notNull().references(() => editor.id),
+  performedBy: ref("performed_by").references(() => editor.id),
   performedAt: tstz("performed_at").notNull().defaultNow(),
-}, () => [
+  isAutomatic: boolean("is_automatic").notNull().default(false),
+}, (t) => [
+  check("publication_event_actor_ok", sql`${t.isAutomatic} OR ${t.performedBy} IS NOT NULL`),
   check("publication_event_entity_ok", inList("entity", ["dish", "variant", "recipe", "dish_family", "claim", "characteristic", "media"])),
   check("publication_event_action_ok", inList("action", ["publish", "replace", "withdraw", "approve", "unapprove", "auto_withdraw"])),
 ]);

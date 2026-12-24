@@ -38,9 +38,25 @@ The first time you run the end-to-end tests, install the browser with `npx playw
 Configuration goes in `.env.local`, which is never committed. `.env.example` holds placeholders only; `npm run check:secrets` (also in CI) fails if a real credential is ever committed. To check before every commit:
 `ln -s ../../scripts/check-no-secrets.sh .git/hooks/pre-commit`.
 
-The website reads the database only through `DATABASE_URL_WEB`, a pooled connection whose role can read the public views and nothing else (added with the migrations in step 4).
+The website reads the database only through `DATABASE_URL_WEB`: the `dv_web` role, which can read the public views and nothing else.
 
-The database design tests (`npm run db:design-tests`) drop and recreate their database. They refuse to run anywhere except an isolated local or CI PostgreSQL server: see [docs/architecture/database/README.md](docs/architecture/database/README.md).
+### Database
+
+```sh
+npm run db:generate   # after changing src/db/schema.ts: writes a new migration in drizzle/
+npm run db:migrate    # applies migrations with DATABASE_URL_MIGRATOR (direct connection, dv_migrator)
+npm run db:test       # throwaway PostgreSQL 16: migrations, regression, concurrency and drift checks
+```
+
+`npm run db:test` drops and recreates its database and roles. It refuses to run unless `DISHVERSE_DISPOSABLE_TEST_DB=yes` is set, no application connection string is set, the server is local, the database name looks like `dv_*test*`, and the server holds no other database. The test files also refuse any database without the disposable marker or set to production. To run it on a Mac with Docker and the psql client (`brew install libpq`):
+
+```sh
+docker run --rm -d --name dv-pg16 -p 127.0.0.1:55432:5432 -e POSTGRES_USER=dv -e POSTGRES_PASSWORD=local-only -e POSTGRES_DB=postgres postgres:16
+PGHOST=127.0.0.1 PGPORT=55432 PGUSER=dv PGPASSWORD=local-only DISHVERSE_DISPOSABLE_TEST_DB=yes npm run db:test
+docker stop dv-pg16
+```
+
+How migrations, roles and the deployment environment work: [docs/architecture/database/MIGRATIONS.md](docs/architecture/database/MIGRATIONS.md).
 
 ## Documentation
 
