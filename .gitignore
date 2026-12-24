@@ -37,3 +37,6 @@ Thumbs.db
 
 # Deployment tooling
 .vercel
+
+# Local check output (no secrets, but not for the repository)
+.local/
