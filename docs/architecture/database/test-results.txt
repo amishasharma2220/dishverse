@@ -1,3 +1,4 @@
+NOTICE:  database "dv_test" does not exist, skipping
 == bootstrap (administrator)
 == schema, rules, views, privileges and fixtures (as dv_owner)
 == regression tests
@@ -163,10 +164,10 @@
     154 |      0 |   154
 
 == concurrency tests
-PASS  C1 double lock: first wins, second waits and is refused (B waited 3913 ms)
-PASS  C2 edit vs lock: lock waits for the edit, then validation sees it and refuses (B waited 3909 ms)
-PASS  C3 lock vs insert: the insert waits, then is refused because the version is locked (B waited 3912 ms)
-PASS  C4 concurrent publication: serialised; audit shows publish then replace with the right previous version (B waited 4039 ms)
-PASS  C5 revocation vs publication: publication waits, then sees the revocation and is refused (B waited 3972 ms)
+PASS  C1 double lock: first wins, second waits and is refused
+PASS  C2 edit vs lock: lock waits for the edit, then validation sees it and refuses
+PASS  C3 lock vs insert: the insert waits, then is refused because the version is locked
+PASS  C4 concurrent publication: serialised; audit shows publish then replace with the right previous version
+PASS  C5 revocation vs publication: publication waits, then sees the revocation and is refused
 concurrency: 5 passed, 0 failed
 ALL CHECKS PASSED

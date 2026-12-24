@@ -1,7 +1,6 @@
 # Entity relationship diagram
 
-Status: Phase 2.6B development baseline, approved 23 December 2026, plus the Phase 2.7 deployment_environment
-setting (24 December 2026). 52 tables in two schemas
+Status: Phase 2.6B development baseline, approved 23 December 2026. 51 tables in two schemas
 (`content` for editorial data, `audit` for history). The website reads only the `pub` views,
 which are not drawn here.
 
@@ -14,12 +13,12 @@ which are not drawn here.
 | Sources, claims, evidence | source, licence, claim, claim_evidence, claim_evidence_group, claim_evidence_exception | claim n:m source with a stance; independence grouped per claim; documented exceptions per claim |
 | Ingredients | ingredient, ingredient_form, ingredient_alias, ingredient_relation, ingredient_component, ingredient_allergen, ingredient_unit_conversion, allergen, unit, preparation_state | ingredient 1:n form and alias; composite n:m component (no cycles); allergens per ingredient or form; conversions per ingredient, form and unit |
 | Recipes and immutable versions | recipe, recipe_version, ingredient_group, recipe_ingredient, recipe_step, recipe_step_technique, technique, recipe_version_equipment, equipment, recipe_version_claim | a recipe's optional variant must belong to its dish; recipe 1:n version; a locked version and its child rows never change |
-| Review, media, publication, audit | editor, deployment_environment (one row), verification_event, cultural_review, media_asset, media_link, recipe_publication, audit.publication_event, audit.change_log | version 1:n verification_event (append-only); recipe 1:0..1 recipe_publication pointing at one version |
+| Review, media, publication, audit | editor, verification_event, cultural_review, media_asset, media_link, recipe_publication, audit.publication_event, audit.change_log | version 1:n verification_event (append-only); recipe 1:0..1 recipe_publication pointing at one version |
 
 ## Complete diagram
 
-<!-- generated from the database catalog: 52 tables, 93 foreign keys -->
-Regenerate it from a test database built by `npm run db:test` (the real migrations) whenever the schema changes; never edit it by hand.
+<!--  generated from the database catalog: 51 tables, 93 foreign keys -->
+Regenerate it from a test database built by `database/run_all.sh` whenever the schema changes; never edit it by hand.
 Notation: `||` exactly one, `|o` zero or one, `o{` zero or more. Primary and foreign keys are marked PK and FK.
 
 ```mermaid
@@ -46,7 +45,6 @@ erDiagram
     text reason
     bigint performed_by FK
     timestamp_with_time_zone performed_at
-    boolean is_automatic
   }
   allergen {
     text code PK
@@ -85,7 +83,6 @@ erDiagram
     timestamp_with_time_zone public_reviewed_at
     text public_review_note
     timestamp_with_time_zone created_at
-    boolean is_synthetic
   }
   claim_evidence {
     bigint id PK
@@ -170,12 +167,6 @@ erDiagram
     date reviewed_on
     text outcome
     text notes
-  }
-  deployment_environment {
-    boolean singleton PK
-    text environment
-    timestamp_with_time_zone set_at
-    text note
   }
   dish {
     bigint id PK
@@ -353,7 +344,6 @@ erDiagram
     bigint dish_id FK
     bigint variant_id FK
     timestamp_with_time_zone created_at
-    boolean is_synthetic
   }
   recipe_ingredient {
     bigint id PK
@@ -445,13 +435,12 @@ erDiagram
     text credibility
     text licence_code FK
     text permitted_use
-    text read_status
     text provenance
     text restricted_reason
+    text read_status
     bigint replaced_by FK
     text note
     timestamp_with_time_zone created_at
-    boolean is_synthetic
   }
   technique {
     bigint id PK
@@ -510,99 +499,98 @@ erDiagram
     jsonb checklist
     jsonb kitchen_log
     text note
-    boolean is_automatic
   }
-  dish ||--o{ broader_label : "broader_label_dish_id_dish_id"
-  broader_label ||--o{ broader_label_member : "broader_label_member_label_id_broader_label_id"
-  variant ||--o{ broader_label_member : "broader_label_member_variant_id_variant_id"
-  community |o--o{ claim : "claim_community_id_community_id"
-  dish |o--o{ claim : "claim_dish_id_dish_id"
-  editor |o--o{ claim : "claim_assessed_by_editor_id"
-  editor |o--o{ claim : "claim_public_reviewed_by_editor_id"
-  ingredient |o--o{ claim : "claim_ingredient_id_ingredient_id"
-  place |o--o{ claim : "claim_place_id_place_id"
-  variant |o--o{ claim : "claim_variant_id_variant_id"
-  claim ||--o{ claim_evidence : "claim_evidence_claim_id_claim_id"
-  claim_evidence_group |o--o{ claim_evidence : "claim_evidence_group"
-  source ||--o{ claim_evidence : "claim_evidence_source_id_source_id"
-  claim ||--o{ claim_evidence_exception : "claim_evidence_exception_claim_id_claim_id"
-  editor ||--o{ claim_evidence_exception : "claim_evidence_exception_approved_by_editor_id"
-  claim ||--o{ claim_evidence_group : "claim_evidence_group_claim_id_claim_id"
-  claim ||--o{ culinary_association : "culinary_association_claim_id_claim_id"
-  community |o--o{ culinary_association : "culinary_association_community_id_community_id"
-  cuisine |o--o{ culinary_association : "culinary_association_cuisine_id_cuisine_id"
-  dish |o--o{ culinary_association : "culinary_association_dish_id_dish_id"
-  place |o--o{ culinary_association : "culinary_association_place_id_place_id"
-  variant |o--o{ culinary_association : "culinary_association_variant_id_variant_id"
-  dish |o--o{ culinary_name : "culinary_name_dish_id_dish_id"
-  dish_family |o--o{ culinary_name : "culinary_name_family_id_dish_family_id"
-  variant |o--o{ culinary_name : "culinary_name_variant_id_variant_id"
-  claim ||--o{ culinary_relationship : "culinary_relationship_claim_id_claim_id"
-  dish |o--o{ culinary_relationship : "culinary_relationship_from_dish_id_dish_id"
-  dish |o--o{ culinary_relationship : "culinary_relationship_to_dish_id_dish_id"
-  variant |o--o{ culinary_relationship : "culinary_relationship_from_variant_id_variant_id"
-  variant |o--o{ culinary_relationship : "culinary_relationship_to_variant_id_variant_id"
-  recipe_version |o--o{ cultural_review : "cultural_review_version_id_recipe_version_id"
-  variant |o--o{ cultural_review : "cultural_review_variant_id_variant_id"
-  classification_term ||--o{ dish_classification : "dish_classification_term"
-  dish ||--o{ dish_classification : "dish_classification_dish_id_dish_id"
-  dish ||--o{ dish_family_member : "dish_family_member_dish_id_dish_id"
-  dish_family ||--o{ dish_family_member : "dish_family_member_family_id_dish_family_id"
-  ingredient ||--o{ ingredient_alias : "ingredient_alias_ingredient_id_ingredient_id"
-  ingredient_form |o--o{ ingredient_alias : "ingredient_alias_form"
-  allergen ||--o{ ingredient_allergen : "ingredient_allergen_allergen_code_allergen_code"
-  ingredient ||--o{ ingredient_allergen : "ingredient_allergen_ingredient_id_ingredient_id"
-  ingredient_form |o--o{ ingredient_allergen : "ingredient_allergen_form"
-  ingredient ||--o{ ingredient_component : "ingredient_component_component_id_ingredient_id"
-  ingredient ||--o{ ingredient_component : "ingredient_component_composite_id_ingredient_id"
-  ingredient ||--o{ ingredient_form : "ingredient_form_ingredient_id_ingredient_id"
-  recipe_version ||--o{ ingredient_group : "ingredient_group_version_id_recipe_version_id"
-  ingredient ||--o{ ingredient_relation : "ingredient_relation_ingredient_a_ingredient_id"
-  ingredient ||--o{ ingredient_relation : "ingredient_relation_ingredient_b_ingredient_id"
-  ingredient ||--o{ ingredient_unit_conversion : "ingredient_unit_conversion_ingredient_id_ingredient_id"
-  ingredient_form |o--o{ ingredient_unit_conversion : "ingredient_unit_conversion_form"
-  source |o--o{ ingredient_unit_conversion : "ingredient_unit_conversion_source_id_source_id"
-  unit ||--o{ ingredient_unit_conversion : "ingredient_unit_conversion_unit_code_unit_code"
-  editor |o--o{ media_asset : "media_asset_public_reviewed_by_editor_id"
-  licence ||--o{ media_asset : "media_asset_licence_code_licence_code"
-  recipe_version |o--o{ media_asset : "media_asset_recipe_version_id_recipe_version_id"
-  dish |o--o{ media_link : "media_link_dish_id_dish_id"
-  media_asset ||--o{ media_link : "media_link_media_id_media_asset_id"
-  recipe |o--o{ media_link : "media_link_recipe_id_recipe_id"
-  variant |o--o{ media_link : "media_link_variant_id_variant_id"
-  place ||--o{ place_link : "place_link_from_place_id_place_id"
-  place ||--o{ place_link : "place_link_to_place_id_place_id"
-  editor |o--o{ audit_publication_event : "publication_event_performed_by_editor_id"
-  dish ||--o{ recipe : "recipe_dish_id_dish_id"
-  variant |o--o{ recipe : "recipe_variant_of_dish"
-  ingredient ||--o{ recipe_ingredient : "recipe_ingredient_ingredient_id_ingredient_id"
-  ingredient_form |o--o{ recipe_ingredient : "recipe_ingredient_form"
-  ingredient_group ||--o{ recipe_ingredient : "recipe_ingredient_group"
-  preparation_state |o--o{ recipe_ingredient : "recipe_ingredient_prep_state_id_preparation_state_id"
-  recipe_version ||--o{ recipe_ingredient : "recipe_ingredient_version_id_recipe_version_id"
-  unit |o--o{ recipe_ingredient : "recipe_ingredient_unit_code_unit_code"
-  editor ||--o{ recipe_publication : "recipe_publication_published_by_editor_id"
-  recipe ||--o| recipe_publication : "recipe_publication_recipe_id_recipe_id"
-  recipe_version ||--o{ recipe_publication : "recipe_publication_version"
-  recipe_version ||--o{ recipe_step : "recipe_step_version_id_recipe_version_id"
-  recipe_step ||--o{ recipe_step_technique : "recipe_step_technique_step_id_recipe_step_id"
-  technique ||--o{ recipe_step_technique : "recipe_step_technique_technique_id_technique_id"
-  editor |o--o{ recipe_version : "recipe_version_locked_by_editor_id"
-  recipe ||--o{ recipe_version : "recipe_version_recipe_id_recipe_id"
-  recipe_version |o--o{ recipe_version : "recipe_version_based_on_version_id_recipe_version_id"
-  claim ||--o{ recipe_version_claim : "recipe_version_claim_claim_id_claim_id"
-  recipe_version ||--o{ recipe_version_claim : "recipe_version_claim_version_id_recipe_version_id"
-  equipment ||--o{ recipe_version_equipment : "recipe_version_equipment_equipment_id_equipment_id"
-  recipe_version ||--o{ recipe_version_equipment : "recipe_version_equipment_version_id_recipe_version_id"
-  licence ||--o{ source : "source_licence_code_licence_code"
-  source |o--o{ source : "source_replaced_by_source_id"
-  dish ||--o{ variant : "variant_dish_id_dish_id"
-  claim ||--o{ variant_characteristic : "variant_characteristic_claim_id_claim_id"
-  editor |o--o{ variant_characteristic : "variant_characteristic_public_reviewed_by_editor_id"
-  ingredient |o--o{ variant_characteristic : "variant_characteristic_ingredient_id_ingredient_id"
-  variant ||--o{ variant_characteristic : "variant_characteristic_variant_id_variant_id"
-  editor |o--o{ variant_criterion : "variant_criterion_assessed_by_editor_id"
-  variant ||--o{ variant_criterion : "variant_criterion_variant_id_variant_id"
-  editor |o--o{ verification_event : "verification_event_performed_by_editor_id"
-  recipe_version ||--o{ verification_event : "verification_event_version_id_recipe_version_id"
+  dish ||--o{ broader_label : "broader_label_dish_id"
+  broader_label ||--o{ broader_label_member : "broader_label_member_label_id"
+  variant ||--o{ broader_label_member : "broader_label_member_variant_id"
+  community |o--o{ claim : "claim_community_id"
+  dish |o--o{ claim : "claim_dish_id"
+  editor |o--o{ claim : "claim_assessed_by"
+  editor |o--o{ claim : "claim_public_reviewed_by"
+  ingredient |o--o{ claim : "claim_ingredient_id"
+  place |o--o{ claim : "claim_place_id"
+  variant |o--o{ claim : "claim_variant_id"
+  claim ||--o{ claim_evidence : "claim_evidence_claim_id"
+  claim_evidence_group |o--o{ claim_evidence : "claim_evidence_group_id_claim_id"
+  source ||--o{ claim_evidence : "claim_evidence_source_id"
+  claim ||--o{ claim_evidence_exception : "claim_evidence_exception_claim_id"
+  editor ||--o{ claim_evidence_exception : "claim_evidence_exception_approved_by"
+  claim ||--o{ claim_evidence_group : "claim_evidence_group_claim_id"
+  claim ||--o{ culinary_association : "culinary_association_claim_id"
+  community |o--o{ culinary_association : "culinary_association_community_id"
+  cuisine |o--o{ culinary_association : "culinary_association_cuisine_id"
+  dish |o--o{ culinary_association : "culinary_association_dish_id"
+  place |o--o{ culinary_association : "culinary_association_place_id"
+  variant |o--o{ culinary_association : "culinary_association_variant_id"
+  dish |o--o{ culinary_name : "culinary_name_dish_id"
+  dish_family |o--o{ culinary_name : "culinary_name_family_id"
+  variant |o--o{ culinary_name : "culinary_name_variant_id"
+  claim ||--o{ culinary_relationship : "culinary_relationship_claim_id"
+  dish |o--o{ culinary_relationship : "culinary_relationship_from_dish_id"
+  dish |o--o{ culinary_relationship : "culinary_relationship_to_dish_id"
+  variant |o--o{ culinary_relationship : "culinary_relationship_from_variant_id"
+  variant |o--o{ culinary_relationship : "culinary_relationship_to_variant_id"
+  recipe_version |o--o{ cultural_review : "cultural_review_version_id"
+  variant |o--o{ cultural_review : "cultural_review_variant_id"
+  classification_term ||--o{ dish_classification : "dish_classification_scheme_code"
+  dish ||--o{ dish_classification : "dish_classification_dish_id"
+  dish ||--o{ dish_family_member : "dish_family_member_dish_id"
+  dish_family ||--o{ dish_family_member : "dish_family_member_family_id"
+  ingredient ||--o{ ingredient_alias : "ingredient_alias_ingredient_id"
+  ingredient_form |o--o{ ingredient_alias : "ingredient_alias_form_id_ingredient_id"
+  allergen ||--o{ ingredient_allergen : "ingredient_allergen_allergen_code"
+  ingredient ||--o{ ingredient_allergen : "ingredient_allergen_ingredient_id"
+  ingredient_form |o--o{ ingredient_allergen : "ingredient_allergen_form_id_ingredient_id"
+  ingredient ||--o{ ingredient_component : "ingredient_component_component_id"
+  ingredient ||--o{ ingredient_component : "ingredient_component_composite_id"
+  ingredient ||--o{ ingredient_form : "ingredient_form_ingredient_id"
+  recipe_version ||--o{ ingredient_group : "ingredient_group_version_id"
+  ingredient ||--o{ ingredient_relation : "ingredient_relation_ingredient_a"
+  ingredient ||--o{ ingredient_relation : "ingredient_relation_ingredient_b"
+  ingredient ||--o{ ingredient_unit_conversion : "ingredient_unit_conversion_ingredient_id"
+  ingredient_form |o--o{ ingredient_unit_conversion : "ingredient_unit_conversion_form_id_ingredient_id"
+  source |o--o{ ingredient_unit_conversion : "ingredient_unit_conversion_source_id"
+  unit ||--o{ ingredient_unit_conversion : "ingredient_unit_conversion_unit_code"
+  editor |o--o{ media_asset : "media_asset_public_reviewed_by"
+  licence ||--o{ media_asset : "media_asset_licence_code"
+  recipe_version |o--o{ media_asset : "media_asset_recipe_version_id"
+  dish |o--o{ media_link : "media_link_dish_id"
+  media_asset ||--o{ media_link : "media_link_media_id"
+  recipe |o--o{ media_link : "media_link_recipe_id"
+  variant |o--o{ media_link : "media_link_variant_id"
+  place ||--o{ place_link : "place_link_from_place_id"
+  place ||--o{ place_link : "place_link_to_place_id"
+  editor ||--o{ audit_publication_event : "publication_event_performed_by"
+  dish ||--o{ recipe : "recipe_dish_id"
+  variant |o--o{ recipe : "recipe_variant_id_dish_id"
+  ingredient ||--o{ recipe_ingredient : "recipe_ingredient_ingredient_id"
+  ingredient_form |o--o{ recipe_ingredient : "recipe_ingredient_form_id_ingredient_id"
+  ingredient_group ||--o{ recipe_ingredient : "recipe_ingredient_group_id_version_id"
+  preparation_state |o--o{ recipe_ingredient : "recipe_ingredient_prep_state_id"
+  recipe_version ||--o{ recipe_ingredient : "recipe_ingredient_version_id"
+  unit |o--o{ recipe_ingredient : "recipe_ingredient_unit_code"
+  editor ||--o{ recipe_publication : "recipe_publication_published_by"
+  recipe ||--o| recipe_publication : "recipe_publication_recipe_id"
+  recipe_version ||--o{ recipe_publication : "recipe_publication_version_id_recipe_id"
+  recipe_version ||--o{ recipe_step : "recipe_step_version_id"
+  recipe_step ||--o{ recipe_step_technique : "recipe_step_technique_step_id"
+  technique ||--o{ recipe_step_technique : "recipe_step_technique_technique_id"
+  editor |o--o{ recipe_version : "recipe_version_locked_by"
+  recipe ||--o{ recipe_version : "recipe_version_recipe_id"
+  recipe_version |o--o{ recipe_version : "recipe_version_based_on_version_id"
+  claim ||--o{ recipe_version_claim : "recipe_version_claim_claim_id"
+  recipe_version ||--o{ recipe_version_claim : "recipe_version_claim_version_id"
+  equipment ||--o{ recipe_version_equipment : "recipe_version_equipment_equipment_id"
+  recipe_version ||--o{ recipe_version_equipment : "recipe_version_equipment_version_id"
+  licence ||--o{ source : "source_licence_code"
+  source |o--o{ source : "source_replaced_by"
+  dish ||--o{ variant : "variant_dish_id"
+  claim ||--o{ variant_characteristic : "variant_characteristic_claim_id"
+  editor |o--o{ variant_characteristic : "variant_characteristic_public_reviewed_by"
+  ingredient |o--o{ variant_characteristic : "variant_characteristic_ingredient_id"
+  variant ||--o{ variant_characteristic : "variant_characteristic_variant_id"
+  editor |o--o{ variant_criterion : "variant_criterion_assessed_by"
+  variant ||--o{ variant_criterion : "variant_criterion_variant_id"
+  editor ||--o{ verification_event : "verification_event_performed_by"
+  recipe_version ||--o{ verification_event : "verification_event_version_id"
 ```

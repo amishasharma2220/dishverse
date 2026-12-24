@@ -1,9 +1,7 @@
 # Phase 2.6B database design files
 
-These are the approved Phase 2.6B design files, kept as a record. Since Phase 2.7 the executable
-migrations in [`drizzle/`](../../../drizzle) and the tests in [`db/`](../../../db) are the source of
-truth; see [MIGRATIONS.md](MIGRATIONS.md). The design runner below still works on its own, with the
-same safety guard.
+These are design files, not migrations. Load order and ownership are described in
+[MIGRATIONS.md](MIGRATIONS.md).
 
 | File | Purpose |
 |---|---|
