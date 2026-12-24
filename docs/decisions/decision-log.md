@@ -63,4 +63,8 @@ Every decision recorded so far, oldest first. Only decisions made in the approve
 | D-050 | 23 Dec 2026 | PostgreSQL 16, matching the tested environment, subject to verification on Neon | Approved | Phase 2.6B review |
 | D-051 | 23 Dec 2026 | The destructive test runner runs only against isolated, disposable test databases and refuses any other target | Approved | Phase 2.7 brief |
 | D-052 | 23 Dec 2026 | Recipes stay at Draft until real evidence and human review exist; synthetic demonstration data is labelled and never published as authentic | Approved | Phase 2.7 brief |
-| D-053 | — | Authorization of a Neon development project and disposable branch | Pending explicit approval | — |
+| D-053 | 23 Dec 2026 | A Neon development project (Free plan, PostgreSQL 16) with disposable branches for checks | Approved | Decision of 23 Dec 2026 |
+| D-054 | 24 Dec 2026 | Neon compatibility confirmed on a disposable branch: PostgreSQL 16.16, C.UTF-8 locale, Devanagari trigrams, extension schema, all 154 regression and 5 concurrency checks, pooled reads and controlled publication | Verified | Neon development check |
+| D-055 | 24 Dec 2026 | Node.js 22.18 or newer (Node 20 reached end of life in April 2026; Vitest 5 needs 22.12 and ESLint 10 dependencies need 22.18) | Proposed | Milestone 3 |
+| D-056 | 24 Dec 2026 | npm with a committed lockfile; node-postgres (`pg`) as the database driver, so local, CI and Neon use the same code | Proposed | Milestone 3 |
+| D-057 | 24 Dec 2026 | `src/db/schema.ts` is the only table definition; the Phase 2.6B copy in docs is historical | Proposed | Milestone 3 |

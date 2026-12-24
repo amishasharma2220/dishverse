@@ -6,7 +6,7 @@ Dishverse is a planned global recipe platform. Its core idea is to show the regi
 
 ## Current status
 
-Research and architecture are complete; Phase 2.7, the first implementation (a biryani vertical slice), started on 23 December 2026. **There is no application code in this repository yet.** Every phase moves forward only after explicit approval.
+Research and architecture are complete; Phase 2.7, the first implementation (a biryani vertical slice), started on 23 December 2026. The application skeleton is in place (Next.js, Drizzle, tests, CI); no recipe content is published. Every phase moves forward only after explicit approval.
 
 | Phase | Subject | Status |
 |---|---|---|
@@ -20,6 +20,27 @@ Research and architecture are complete; Phase 2.7, the first implementation (a b
 | 2.7 | Biryani vertical slice | In progress, from 23 December 2026 |
 
 See [ROADMAP.md](ROADMAP.md) for the full plan and [the decision log](docs/decisions/decision-log.md) for every recorded decision.
+
+## Development
+
+Requirements: Node.js 22.18 or newer (see `.nvmrc`) and npm.
+
+```sh
+npm ci              # install exactly what package-lock.json records
+npm run dev         # http://localhost:3000
+npm run check       # lint, type check, unit tests
+npm run build       # production build (needs no database)
+npm run test:e2e    # Playwright, desktop and mobile, with accessibility checks
+```
+
+The first time you run the end-to-end tests, install the browser with `npx playwright install chromium`.
+
+Configuration goes in `.env.local`, which is never committed. `.env.example` holds placeholders only; `npm run check:secrets` (also in CI) fails if a real credential is ever committed. To check before every commit:
+`ln -s ../../scripts/check-no-secrets.sh .git/hooks/pre-commit`.
+
+The website reads the database only through `DATABASE_URL_WEB`, a pooled connection whose role can read the public views and nothing else (added with the migrations in step 4).
+
+The database design tests (`npm run db:design-tests`) drop and recreate their database. They refuse to run anywhere except an isolated local or CI PostgreSQL server: see [docs/architecture/database/README.md](docs/architecture/database/README.md).
 
 ## Documentation
 

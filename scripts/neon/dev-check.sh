@@ -30,6 +30,10 @@ if ! command -v psql >/dev/null 2>&1; then
   exit 69
 fi
 [ -f .env.local ] || refuse ".env.local not found in the repository root (see .env.example)"
+# .env.example is committed: it must only ever hold placeholders
+if grep -qE 'npg_|@ep-[a-z]+-[a-z]+-[a-z0-9]+' .env.example 2>/dev/null; then
+  refuse ".env.example contains a real connection string. Put real values only in .env.local, restore the placeholders, and reset the Neon password"
+fi
 # Parse KEY=VALUE lines without executing the file: connection strings contain & and ?, which a shell would act on.
 while IFS= read -r line || [ -n "$line" ]; do
   case "$line" in ''|\#*) continue ;; esac

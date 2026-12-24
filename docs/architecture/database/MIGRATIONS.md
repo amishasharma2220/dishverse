@@ -2,7 +2,9 @@
 
 Every database object has exactly one owner in the code base. Nothing is defined twice.
 
-## Owned by `drizzle-schema.ts` (generated with `drizzle-kit generate`)
+## Owned by `src/db/schema.ts` (generated with `drizzle-kit generate`)
+
+(Until 24 December 2026 this was `drizzle-schema.ts` in this folder, now kept only as a historical design file.)
 
 - All 51 tables in the `content` and `audit` schemas, and the schemas themselves
 - Columns, types, nullability, defaults, identity columns and generated columns

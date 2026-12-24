@@ -22,9 +22,9 @@ Each phase starts only after the previous one is approved. Dates are when a deci
 
 Phase 2.7 milestones:
 
-1. Repository foundation and environment checks
-2. Development database on a disposable Neon branch (after authorization)
-3. Application set-up: Next.js, Tailwind, Drizzle, ESLint, Vitest, Playwright, CI
+1. Repository foundation and environment checks (done 23 December 2026)
+2. Development database on a disposable Neon branch (done 24 December 2026: all Neon checks passed)
+3. Application set-up: Next.js, Tailwind, Drizzle, ESLint, Vitest, Playwright, CI (in review)
 4. Executable migrations and the full test suite in CI
 5. Editorial command-line tools and the six biryani research records (all recipes at Draft)
 6. The vertical slice pages
