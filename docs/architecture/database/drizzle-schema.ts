@@ -1,5 +1,3 @@
-// HISTORICAL DESIGN FILE (Phase 2.6B). Superseded on 24 December 2026 by src/db/schema.ts,
-// which is now the only definition of the tables. Do not edit this copy.
 // Dishverse Phase 2.6B: complete proposed Drizzle schema (drizzle-orm 0.45).
 // Covers every V1 table, key, unique constraint, check, index and relationship that Drizzle can express.
 // Everything Drizzle cannot express lives in custom SQL migrations (see MIGRATIONS.md):
